@@ -1,0 +1,3004 @@
+{
+ "run": {
+  "timestamp": "2026-12-28T06:49:38+00:00",
+  "store": "databricks",
+  "mode": "full",
+  "router": true,
+  "k": 5,
+  "golden": [
+   "questions.json"
+  ]
+ },
+ "summary": {
+  "n_questions": 10,
+  "hit_at_5": 1.0,
+  "mrr": 1.0,
+  "recall_at_5": 0.944,
+  "precision_at_5": 0.422,
+  "router_modality_ok": 1.0,
+  "router_doc_filter_ok": 1.0,
+  "rerank_mean_delta": 0.222,
+  "faithfulness": 1.0,
+  "answer_correctness": 0.95,
+  "context_relevance": 0.212,
+  "contains_ok": 1.0,
+  "refusal_ok": 1.0
+ },
+ "rows": [
+  {
+   "id": "q01_paragraph_eo",
+   "kind": "paragraph",
+   "question": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released?",
+   "expected_pages": [
+    32,
+    33
+   ],
+   "reference_answer": "An EO is used for Class I changes to an engineering drawing only when it is impractical to revise the drawing itself. Once released, the EO becomes a permanent part of the drawing; errors on a released EO are corrected with a new EO, and all EOs are accounted for in the revision block at the next revision release.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 0.5,
+    "precision_at_k": 0.6,
+    "n_hits": 8,
+    "found_pages": [
+     32,
+     33
+    ]
+   },
+   "router": {
+    "intent": "procedure",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "any",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "procedure",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 6,
+    "k_visual": 2,
+    "doc_id": null,
+    "doc_key": "any",
+    "queries": [
+     "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released?",
+     "Engineering Order application criteria and release process",
+     "use of Engineering Order versus drawing revision"
+    ],
+    "rerank": true,
+    "reason": "The question asks for procedural rules and consequences regarding Engineering Orders (EOs) versus drawing revisions, which is found in text standards.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released?",
+     "modality": "text",
+     "k": 6,
+     "filter": null,
+     "returned": 6
+    },
+    {
+     "query": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released?",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "Engineering Order application criteria and release process",
+     "modality": "text",
+     "k": 6,
+     "filter": null,
+     "returned": 6
+    },
+    {
+     "query": "Engineering Order application criteria and release process",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "use of Engineering Order versus drawing revision",
+     "modality": "text",
+     "k": 6,
+     "filter": null,
+     "returned": 6
+    },
+    {
+     "query": "use of Engineering Order versus drawing revision",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "057c62a3524e0f40ab2c1500495018be",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 32,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.2 Changes by Engineering Order",
+     "score": 0.943912923336029,
+     "rank_before_rerank": 1,
+     "found_by": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released? (unfiltered)",
+     "content": "An EO is used for Class I Changes to an engineering drawing and only when it is impractical to revise the drawing. When an EO is released, it becomes a permanent part of the drawing to which it is applicable. Any change required to correct errors on a released EO requires the preparation of a new EO. A new EO may cancel a preceding EO in its entirety only if no other subsequent EOs are affected by the cancellation. A portion of an EO cannot be cancelled. All EOs are accounted for in the drawing revision block at the next revision release, up to and including the last release. An EO against one drawing number cannot be incorporated in another drawing number.\n\nAll EOs that are incorporated into the drawing shall be listed as INC or Incorporated in the revision table."
+    },
+    {
+     "chunk_id": "318899fdccf3f3d3ee4406a810019fdf",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 32,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.1 Change Methods",
+     "score": 0.7757636308670044,
+     "rank_before_rerank": 2,
+     "found_by": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released? (unfiltered)",
+     "content": "Any changes to engineering drawings shall be recorded by Engineering Order (EO) or drawing revision.\n\nAn Engineering Order is not used on documents.\n\nChanges made by EOs shall be incorporated into the drawing when the drawing is revised.\n\nEO changes should be used as an alternate method of making drawing changes only when a revision to the drawing is not feasible.\n\nThe Answer/Recommendation from a Request for Information form is used to communicate intent or clarify existing information and is not considered a permanent part of an engineering drawing and drawing changes must be incorporated through an EO or Drawing Revision.\n\nRedline Master Drawings are used to communicate intent or clarify existing information in the manufacturing setting and is not considered a permanent change to an engineering drawing and drawing changes must be incorporated through an EO or Drawing Revision."
+    },
+    {
+     "chunk_id": "319d1e4dd5fee5916730dce868e99940",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 32,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.2 Changes by Engineering Order",
+     "score": 0.6552127003669739,
+     "rank_before_rerank": 3,
+     "found_by": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released? (unfiltered)",
+     "content": "All EOs that are incorporated into the drawing shall be listed as INC or Incorporated in the revision table.\n\nIf EO numbers were reserved and not subsequently used, the unused numbers shall be accounted for as Not Used in the revision table.\n\nAll EOs that have been released but have been cancelled by revision or subsequent EO shall be listed as Cancelled in the revision table.\n\nAn EO can be prepared on KSC Form 21-34 or an approved equivalent.\n\nChanges made by EO shall be incorporated into maintained drawings as soon as practical, when a major update is required, or when the number of unincorporated EOs exceeds 10.\n\nAn EO shall be prepared using KSC Form 21-34 or approved equivalent. KSC Form 21-34A or approved equivalent may be used for continuation sheets when necessary. Other forms of documentation may also be used as continuation sheets, including fullsize drawing sheets."
+    },
+    {
+     "chunk_id": "6e95329e3819523d3a61e31d2b9a7acc",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 14,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "1.3 Definitions",
+     "score": 0.5739800930023193,
+     "rank_before_rerank": 17,
+     "found_by": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released? (unfiltered)",
+     "content": "Engineering Action Request (EAR): a documented means of requesting design agency engineering assistance in answering questions or resolving drawing interpretation problems for hardware/software.\n\nEngineering Instructions/Time Compliance Technical Instruction (EI/TCTI): an EI is an issuance, KSC Form 21-122, comprised of instructions, drawings, and other documents as required to direct and/or to document work in house. A TCTI includes all elements of an EI, and also includes parts and material lists.\n\nEngineering Order (EO): an official document used to describe changes to released drawings, lists, or other related engineering documents.\n\nEngineering Support Request (ESR): KSC Form 21-319, used to request Engineering Support that requires more than incidental Labor and Materials."
+    },
+    {
+     "chunk_id": "e289eb1719ed8531caed6a9949101578",
+     "doc_id": "7e9960117703d73a",
+     "file_name": "ntrs_20220018183_recommendations_on_the_use_of_commercial.pdf",
+     "page_start": 87,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "10.4.4 Agency Practices on EEE Parts Selection, Screening, Evaluation, and Qualification",
+     "score": 0.5286218523979187,
+     "rank_before_rerank": 14,
+     "found_by": "Engineering Order application criteria and release process (unfiltered)",
+     "content": "Once specified in the design within the FAA approval system, COTS EEE parts become integral in the Type Design. Any and all assemblies, regardless of whether they are COTS, standard, or critical, are approved by the FAA by requiring the applicant to provide appropriate analysis, testing, and verification processes defined in the certification basis. Any changes to these assembly designs also will follow a stringent assembly design reevaluation process. That is, for example, Advance Drawing Change Notice (ADCN), Engineering Order (EO), Engineering Change Order (ECO) are noted on the Type Design drawings for changes and modifications. Designated Engineering Representatives (DERs) 25 used by the applicant can be involved in this process by providing design analysis and substantiation. Expectations with COTS EEE parts is that, as with any other EEE part grades used and approved in the type"
+    },
+    {
+     "chunk_id": "0cb6077746f402909e68be65a93403d6",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 31,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.1 Change Methods",
+     "score": 0.5191423296928406,
+     "rank_before_rerank": 18,
+     "found_by": "Engineering Order application criteria and release process (unfiltered)",
+     "content": "There are various methods to authorize and/or temporarily document product configuration changes that ultimately require a revision prior to affected equipment being placed in service. Processes typically used to solicit engineering changes are Engineering Support Request, Make Operable Change, Floor Engineering Change, and/or Field Engineering Change.\n\nEngineering Action Request and the Contractor Request for Information are used to request assistance or information and are accompanied or followed with revised engineering or Engineering Orders to document authorized departures from released engineering. The implementation of these changes should be initiated using a revised Statement of Work for external work performed by non-KSC support contractors or using an Engineering Instructions/Time Compliance Technical Instruction (EI/TCTI) for work done internally by KSC contractors."
+    },
+    {
+     "chunk_id": "8aded219272478d30132136ba208154a",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 33,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.2 Changes by Engineering Order",
+     "score": 0.4289408028125763,
+     "rank_before_rerank": 13,
+     "found_by": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released? (unfiltered)",
+     "content": "All continuation sheets shall contain the EO number and the sheet number of the EO package.\n\nContinuation sheets that are B-size through F-size drawing formats shall have the title block x-ed out and the EO number and sheet number enclosed within a box above the title block.\n\nThe Engineering Order form shall be completed in accordance with the following instructions."
+    },
+    {
+     "chunk_id": "84ac9394c53229d8d4ce8ace1aef260f",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 37,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "6.6 Changes Not Requiring Part Re-Identification",
+     "score": 0.4201825261116028,
+     "rank_before_rerank": 8,
+     "found_by": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released? (unfiltered)",
+     "content": "Figure 7: Product Identifier (Part Number) Change Decision Tree. A flowchart illustrating the sequential engineering evaluation steps required to determine whether a revision to a released part necessitates a part number change based on factors such as error correction, impact on form/fit/function, requalification, interchangeability, configuration maintenance, and delivery status.\n\n```mermaid\ngraph TD\n    A[\"Engineering initiates a revision to a released part<br>(consider the part and successive next higher assemblies<br>independently)\"] --> B{\"Is the revision limited<br>to correcting minor errors in drafting or<br>design or is it limited to providing clarification with<br>no affect on form, fit,<br>and function?\"}\n    B -- Yes --> H[\"Part Number Change Not Required\"]\n    B -- No --> C{\"Will the revision<br>require part requalification, new development testing or<br>a change to operation, self test, or maintenance<br>computer programs?\"}\n    C -- Yes --> G[\"Part Number Change Required\"]\n    C -- No --> D{\"Will parts built per the<br>Revision be interchangeable with parts built per the<br>existing part definition for all production and spares<br>applications?\"}\n    D -- No --> G\n    D -- Yes --> E{\"Will the existing<br>configurations, including components, be<br>maintained on the drawing as optional configurations<br>for all production and<br>spares applications?\"}\n    E -- No --> G\n    E -- Yes --> F[\"Will parts that<br>are inspected and<br>found acceptable per the<br>existing part definition<br>(either in production or delivered) be<br>inspected and found acceptable<br>Per the revised<br>part definition?\"]\n    F -- No --> I{\"Will the revision be incorporated on<br>all parts prior to delivery?\"}\n    F -- Yes --> H\n    I -- No --> G\n    I -- Yes --> H\n\n```"
+    }
+   ],
+   "answer": "An Engineering Order (EO) is used for Class I Changes to an engineering drawing strictly when it is impractical or not feasible to revise the drawing [1, 2]. When an EO is released, it becomes a permanent part of the drawing to which it is applicable [1]. Any subsequent changes needed to correct errors on a released EO require preparing a new EO [1]. Furthermore, all released EOs are accounted for in the drawing revision block at the time of the next revision release, up to and including the last release [1].\n\nSources: [1], [2]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "An Engineering Order (EO) is used for Class I Changes to an engineering drawing strictly when it is impractical or not feasible to revise the drawing.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Chunk 1 mentions use for Class I changes when impractical, and chunk 2 mentions when not feasible."
+      },
+      {
+       "claim": "When an EO is released, it becomes a permanent part of the drawing to which it is applicable.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Directly supported by text in chunk 1."
+      },
+      {
+       "claim": "Any subsequent changes needed to correct errors on a released EO require preparing a new EO.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Directly supported by chunk 1."
+      },
+      {
+       "claim": "All released EOs are accounted for in the drawing revision block at the time of the next revision release, up to and including the last release.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Directly supported by chunk 1."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer accurately captures all key facts from the reference, including when an EO is used (Class I changes when impractical to revise), how it becomes a permanent part of the drawing upon release, how errors on a released EO are handled with a new EO, and how all EOs are accounted for in the revision block at the next revision release."
+    },
+    "context_relevance": {
+     "score": 0.25,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "It explains when an EO is used (Class I changes when revising the drawing is impractical) and what happens when released (becomes a permanent part of the drawing)."
+      },
+      {
+       "chunk": 2,
+       "relevant": true,
+       "why": "It confirms that EO changes should be used as an alternate method when drawing revision is not feasible."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "It discusses revision table listings, forms, and incorporation timelines rather than when an EO is used instead of a revision."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "It only provides a general definition of an Engineering Order without detailing when it replaces a drawing revision or its release effects."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "It mentions EOs briefly in the context of COTS EEE parts and FAA approvals, unrelated to the specific question."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "It discusses methods to authorize and document configuration changes and requests for assistance, but not specifically the use-case vs. drawing revision."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "It details continuation sheets and form completion for EOs."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "It contains a decision tree flowchart for part number changes."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 24.2
+  },
+  {
+   "id": "q02_table_spans_letter_height",
+   "kind": "table",
+   "question": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing?",
+   "expected_pages": [
+    19
+   ],
+   "reference_answer": "On a D size drawing the drawing number must be at least .25 inch (6 mm) high and the parts list at least .12 inch (3 mm) high.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.4,
+    "n_hits": 8,
+    "found_pages": [
+     19
+    ]
+   },
+   "router": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "any",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 4,
+    "k_visual": 2,
+    "doc_id": null,
+    "doc_key": "any",
+    "queries": [
+     "What is the minimum letter height for a drawing number and for the parts list on a D size drawing?",
+     "minimum letter height for drawing number",
+     "parts list character height D size drawing"
+    ],
+    "rerank": true,
+    "reason": "The question requests specific dimensional values from a standards table regarding character heights for drawing numbers and parts lists on specific sheet sizes.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing?",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "minimum letter height for drawing number",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "minimum letter height for drawing number",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "parts list character height D size drawing",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "parts list character height D size drawing",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "8a3b298c955258712672dfbc7153fd95",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 19,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.9157259464263916,
+     "rank_before_rerank": 1,
+     "found_by": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing? (unfiltered)",
+     "content": "<table><thead><tr><th rowspan=\"2\">Item on Drawing</th><th colspan=\"2\">Minimum Letter or Number Height</th></tr><tr><th colspan=\"2\">Drawing Size</th></tr><tr><th></th><th>A and B inch (mm)</th><th>C, D, E, F, and J inch (mm)</th></tr></thead><tbody><tr><td>Drawing number</td><td>.25 (6)</td><td>.25 (6)</td></tr><tr><td>Title</td><td>.18 (5)</td><td>.18 (5)</td></tr><tr><td>Subtitle and view titles</td><td>.09 (2)</td><td>.12 (3)</td></tr><tr><td>List of notes (heading)</td><td>.12 (3)</td><td>.18 (5)</td></tr><tr><td>Field of drawing notes and revisions</td><td>.06 (1.5)</td><td>.12 (3)</td></tr><tr><td>Title block entries</td><td>.09 (2)<br>.12 (3) preferred</td><td>.09 (2)<br>.12 (3) preferred</td></tr><tr><td>Parts list</td><td>.06 (1.5)</td><td>.12 (3)</td></tr><tr><td>Find number</td><td>.06 (1.5)</td><td>.12 (3)</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "ac3cd852927e6a1ca2395037842a3fa6",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 62,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.1.2 Text Height",
+     "score": 0.5899105072021484,
+     "rank_before_rerank": 8,
+     "found_by": "minimum letter height for drawing number (unfiltered)",
+     "content": "The minimum text height for dimensions, notes, callouts, table/schedule text, and general text in plotted files is 3/32 in. (2.4 mm). Title and subtitles shall be plotted equivalent to 3/16 in. (5 mm) and 1/8 in. (3 mm) lettering size, respectively. The text height and text width shall be assigned equal number values. Line spacing shall be equal to one-half of the text height."
+    },
+    {
+     "chunk_id": "8ffae513e752e026ec86d4be69ca4eac",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 19,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.582902729511261,
+     "rank_before_rerank": 4,
+     "found_by": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing? (unfiltered)",
+     "content": "Repeated item numbers (items initially called out elsewhere) shall be indicated as reference either within brackets or by the word \"REF.\"\n\nSymbology used on government design activity drawings that is not defined in accordance with ASME Y14.100, a referenced standard in this document, or defined Appendix A, Nonmandatory Symbols of this document shall be shown in a legend located on the drawing sheet where the drawing symbol is used or in a legend located on the first page of the drawing.\n\nMinimum letter and number lettering height shall be in accordance with Table 1.\n\nDrawings or data sets based on this standard should contain a note or reference as follows: \"THIS DRAWING SHALL BE INTERPRETED IN ACCORDANCE WITH ASME Y14.100.\"\n\nThe scale under a drawing view shall take precedence of the drawing sheet scale no matter how views are on the drawing sheet."
+    },
+    {
+     "chunk_id": "4ff4e04cc673189bd264330ff509d990",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 24,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.9 Graphic Symbols, Designations, Letter Symbols, and Abbreviations",
+     "score": 0.5632283091545105,
+     "rank_before_rerank": 6,
+     "found_by": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing? (unfiltered)",
+     "content": "Graphic symbols shall be in accordance with ASME Y14.100. Additional requirements are as follows.\n\nMechanical and piping and fluid power graphic symbols shall be in accordance with ISO 14617-1 through 14617-12, as applicable.\n\nKSC-unique graphic symbols not defined in this manual shall be in accordance with KSC-STD-152-2.\n\nGraphic symbols, designations, letter symbols, and abbreviations not covered by the standards referenced in this manual may be used provided they are shown in a legend located on the drawing sheet where used or in a legend located on the first page of the drawing or referenced by drawing note to an explanatory document.\n\nGraphic symbols and inclusive lettering for A- and B-size drawings may be reduced to half-size, i.e., a minimum letter height of 1/16 inch."
+    },
+    {
+     "chunk_id": "b383907b7a446c6b1a6a43533cfc23fb",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 49,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.3.2 Drawing Block Title Text",
+     "score": 0.5278071165084839,
+     "rank_before_rerank": 10,
+     "found_by": "parts list character height D size drawing (unfiltered)",
+     "content": "All text placed in the drawing block title shall be Arial. The height of the text within the bubble and on the drawing area title line shall be 3/16 in. The scale text underneath the drawing block title line shall be 3/32 in."
+    },
+    {
+     "chunk_id": "30646427bd9ce977804c9b0ea1a5e5fd",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 49,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "4.2.3.1 Drawing Block Title Identification and Placement",
+     "score": 0.49976038932800293,
+     "rank_before_rerank": 2,
+     "found_by": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing? (unfiltered)",
+     "content": "This image illustrates a standard architectural or engineering drawing block title identification symbol showing a detailed breakdown of text heights, spacing guidelines, graphic scale, and structural layout requirements for plan, detail, section, and elevation titles."
+    },
+    {
+     "chunk_id": "26a9c8ad300bec5f394623e586a49ceb",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 21,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.4 Legacy Drawing and Part Identification Number",
+     "score": 0.431500107049942,
+     "rank_before_rerank": 5,
+     "found_by": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing? (unfiltered)",
+     "content": "The drawing number prefix, the first portion of a complete part number, shall be the drawing number of the drawing for the part or assembly.\n\nThe suffix, the last portion of a complete part number, shall be a numeric suffix separated from the drawing number by a dash.\n\nThe part identification suffix is shall be assigned in numeric sequence, for example, (-1) (-2) (-3) etc., by drafting during the preparation of the drawing.\n\nThe drawing number prefix and the part identification suffix together shall constitute the complete part number, e.g., 75MI2345-1.\n\nIn many cases, part numbers referenced on various documents, such as parts or material lists, EO's, etc., are prefixed with a \"drawing size letter\"; for example, J75MI2345-1, D75M12345-1, etc. This letter is used to indicate drawing size for convenience only and has no further significance."
+    },
+    {
+     "chunk_id": "c5eb6ac7b0df8d44c334960e82df518c",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 19,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.39790576696395874,
+     "rank_before_rerank": 9,
+     "found_by": "parts list character height D size drawing (unfiltered)",
+     "content": "Views, dimensions, etc., shall not extend into or outside the borders of the drawing.\n\nEach part listed in the List of Materials (Parts List) must be identified at least once by an Item (Find) Number on the body of the drawing (except Single Item drawings and Shown and Opposite Item drawings) with zone number.\n\nParts shall be bracketed, indicating reference, when they are identified by number or name and are not noted in the List of Material.\n\nReference parts shown in views are shown in phantom.\n\nRepeated item numbers (items initially called out elsewhere) shall be indicated as reference either within brackets or by the word \"REF.\""
+    }
+   ],
+   "answer": "For a D size drawing, the minimum letter or number height for a drawing number is .25 in. (6 mm) [1]. The minimum letter or number height for the parts list on a C, D, E, F, and J size drawing is .12 in. (3 mm) [1]. These requirements are specified in Table 1 for drawing elements [1, 3]. \n\nSources: [1, 3]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "For a D size drawing, the minimum letter or number height for a drawing number is .25 in. (6 mm).",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Table 1 shows that for a Drawing number on C, D, E, F, and J size drawings, the minimum height is .25 (6)."
+      },
+      {
+       "claim": "The minimum letter or number height for the parts list on a C, D, E, F, and J size drawing is .12 in. (3 mm).",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Table 1 shows that for a Parts list on C, D, E, F, and J size drawings, the minimum height is .12 (3)."
+      },
+      {
+       "claim": "These requirements are specified in Table 1 for drawing elements.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Table 1 is titled Minimum Letter or Number Height for Drawing Size and lists drawing elements."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer provides the correct minimum letter heights for both the drawing number (.25 in. / 6 mm) and the parts list (.12 in. / 3 mm) on a D size drawing, matching the reference completely without any contradictions."
+    },
+    "context_relevance": {
+     "score": 0.125,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "Table 1 explicitly provides the minimum letter or number height for drawing numbers (.25 inch) and parts lists (.12 inch) on C, D, E, F, and J size drawings."
+      },
+      {
+       "chunk": 2,
+       "relevant": false,
+       "why": "Provides general text and title heights for plotted files but does not specify dimensions for D size drawing numbers or parts lists."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "Mentions that letter height shall be in accordance with Table 1, but does not contain the actual height values for drawing numbers or parts lists."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "Discusses graphic symbols and reduction rules for A- and B-size drawings, not D size drawing numbers or parts lists."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "Details text heights for specific title blocks in USACE standards, which does not answer the question about a D size drawing number or parts list."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Describes an image illustrating drawing block titles and spacing guidelines, with no data on D size drawing numbers or parts lists."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Explains drawing number prefixes, suffixes, and part numbers, but does not provide minimum letter heights."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Discusses drawing borders, part identification, and the List of Materials, but contains no information regarding letter heights."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 22.7
+  },
+  {
+   "id": "q03_table_weight",
+   "kind": "table",
+   "question": "How should a calculated weight of 250 units be entered on the drawing according to Table 2?",
+   "expected_pages": [
+    21
+   ],
+   "reference_answer": "Table 2 puts weights from 100 to 1000 units in the row whose entry format is XX0: two significant figures followed by a zero. So a calculated weight of 250 is written in the XX0 form, i.e. 250.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 8,
+    "found_pages": [
+     21
+    ]
+   },
+   "router": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "any",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 4,
+    "k_visual": 2,
+    "doc_id": null,
+    "doc_key": "any",
+    "queries": [
+     "How should a calculated weight of 250 units be entered on the drawing according to Table 2?",
+     "weight entry rounding rules table",
+     "calculated weight numerical entry format"
+    ],
+    "rerank": true,
+    "reason": "The question specifically asks to look up a value entry rule in a table, which is best handled by text retrieval of tabular data.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "How should a calculated weight of 250 units be entered on the drawing according to Table 2?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "How should a calculated weight of 250 units be entered on the drawing according to Table 2?",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "weight entry rounding rules table",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "weight entry rounding rules table",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "calculated weight numerical entry format",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "calculated weight numerical entry format",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "0d3fadbac1b9507e452805cd66c1e035",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 21,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.806379497051239,
+     "rank_before_rerank": 1,
+     "found_by": "How should a calculated weight of 250 units be entered on the drawing according to Table 2? (unfiltered)",
+     "content": "<table><caption><div class=\"caption\">Table 2. Weight Representation Significant Values</div></caption><tbody><tr><th>Calculated Weight (Units)</th><th>Entry on Drawing, X Indicates Number of Significant Figures</th></tr><tr><td>Less than 0.05</td><td>--</td></tr><tr><td>0.05 to 0.15</td><td>0.1</td></tr><tr><td>0.15 to 10.0</td><td>X.X</td></tr><tr><td>10.0 to 100</td><td>XX</td></tr><tr><td>100 to 1000</td><td>XX0</td></tr><tr><td>More than 1000</td><td>XX00</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "2c315e5dbe613eaacd5b68a6eed0ba9d",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 20,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.6097354292869568,
+     "rank_before_rerank": 6,
+     "found_by": "How should a calculated weight of 250 units be entered on the drawing according to Table 2? (unfiltered)",
+     "content": "The AISC code of standard practice may be used control tolerances as applicable based on design intent.\n\nLarge piping and ECS duct weldments or assemblies can usually be dimensioned with nominal +/- 1/16\" tolerances.\n\nUseful reference dimensions should be included on all drawings.\n\nUseful reference dimensions provide additional information that will preclude the need to perform calculations or measure during fabrication or inspection.\n\nThe weight of an assembly or detail part shall be entered on the drawing in the appropriate place in the title block. The number of significant figures that will represent the weight shall be in accordance with Table 2."
+    },
+    {
+     "chunk_id": "4aee334aa33a8281340a3a02532e4b0f",
+     "doc_id": "60c182ef5037a590",
+     "file_name": "ntrs_19790025076_power_extension_package_pep_system_defin.pdf",
+     "page_start": 95,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "DATA REQUIREMENT DESCRlPTlON -",
+     "score": 0.4257605969905853,
+     "rank_before_rerank": 15,
+     "found_by": "calculated weight numerical entry format (unfiltered)",
+     "content": "The current weight bhal l be the weight status at the part icblar reporting period and shal l be shown t o the nearest tenth pound. The previous weight shal l be the current weight o f the previous reporting period. The current weight basis j s the percentage o f the weight which i s estimated, calculated o r actual a t the par t icular r e~x r t i ng period. Figure 1 shows an example o f two consecutive mnths reporting to i l lustrate the shifting r?f ~ ~ l l t r \".*on! c~rrerr t t o previous on subsequent reports.\n\nThe current and speci f icat ion we-qht chaiige Justl * . + .orb <- i n conformance wi th the formal. :,town i n Figure 2. : consecutive month reportings to i l l us t rate the shift J--Y previous f o r subsequent reoorts. It should be noted ,* weight i s changed that a ~ference to the NASA direct- -\n\n: I be submitted chews two"
+    },
+    {
+     "chunk_id": "aaba7a75e4afb770bbd2ff099c19d741",
+     "doc_id": "62d113efdc26036a",
+     "file_name": "ntrs_19750023128_space_shuttle_configuration_accounting_f.pdf",
+     "page_start": 35,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "RECP-REPORT as of date",
+     "score": 0.41879650950431824,
+     "rank_before_rerank": 14,
+     "found_by": "calculated weight numerical entry format (unfiltered)",
+     "content": "<table><caption><div class=\"caption\">Table 3._2-1. DATA BASE DATA ELEMENT _DEFI.NITION_ PCIN-FILE (CONTINUED)</div></caption><tbody><tr><th>DATA ELEMENT</th><th>CHARACTER LENGTH</th><th>DATA DESCRIPTION</th></tr><tr><td>PANEL/WORKING GROUP</td><td>18</td><td>UP TO 18 DIGIT ALPHA-NUMERIC PRESENTING THE ENGINEERING/ OPERATIONS PANEL/WORKING GROUPS) EVALUATING CHANGE.</td></tr><tr><td>WEIGHT/VEH-IMPACT</td><td>8</td><td>UP TO 8 DIGIT ALPHA-NUMERIC PRESENTING WEIGHT IN POUNDS THAT A CHANGE IMPOSES. NO DIRECT ENTRY, POSITIVE POST FROM ANOTHER FILE ENTRY.</td></tr><tr><td>SHORT-TITLE</td><td>20</td><td>UP TO 20 DIGIT ALPHA-NUMERIC PRESENTING ABBREVIATED TITLE OF CHANGE FOR 80 CHARACTER TER141NAL REPORT FORMAT.</td></tr><tr><td>CRN</td><td>10</td><td>UP TO 10 DIGIT CONTRACT REVISION NUMBER.</td></tr><tr><td>TD*DATE</td><td>10*6</td><td>UP TO 10 DIGIT ALPHA-NUMERIC PRESENTING TECHNICAL DIRECTION (TD) NUMBER AND 6 DIGIT NUMERIC DATE OF TD BY YEAR, MONTH, DAY. NO DIRECT ENTRY, DATA IS AUTOMATICALLY JOINT STORED FROM ANOTHER FILE ENTRY.</td></tr><tr><td>CCA*DATE</td><td>10*6</td><td>UP TO 10 DIGIT ALPHA-NUMERIC PRESENTING CONTRACT CHANGE AUTHORIZATION (CCA) NUMBER AND 6 DIGIT NUMERIC DATE OF CCA BY YEAR, MONTH, DAY. NO DIRECT ENTRY, DATA IS AUTOMATICALLY JOINT STORED FROM ANOTHER FILE ENTRY.</td></tr><tr><td>PCIN-TITLE</td><td>54</td><td>UP TO 54 DIGIT ALPHA-NUMERIC PRESENTING PCIN TITLE AND NUMBER. NO STORE RETRIEVAL - FROj&#x27;l PCIN-TITLE*INIT ABOVE.</td></tr><tr><td>INIT</td><td>12</td><td>UP TO 12 DIGIT ALPHA-NUMERIC PRESENTING THE NAME OF THE INITIATOR. NO STORE RETRIEVAL - FROM PCIN-TITLE*INIT ABOVE.</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "7a36de2f7d7ed8e29a5e789d09955865",
+     "doc_id": "f905075f706c5859",
+     "file_name": "nasa_19730016139_thermal_structural_meteoroid_protection_vol2.pdf",
+     "page_start": 181,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "\u0441\u043e X \u041e \u0448 to \u0441\u043c X \u043e \u0441\u043e <",
+     "score": 0.4114380478858948,
+     "rank_before_rerank": 7,
+     "found_by": "How should a calculated weight of 250 units be entered on the drawing according to Table 2? (unfiltered)",
+     "content": "A table detailing the configuration numbers (1-2A, 1-2B, 1-3, 1-7, 1-14), quantities, and weight calculations in kilograms for pneumatic control, pressurization, propellant feed, lines, fittings, regulators, filters, squibs, check valves, disconnects, and supports."
+    },
+    {
+     "chunk_id": "e78000ab9b6f302668d818595c63b85e",
+     "doc_id": "f905075f706c5859",
+     "file_name": "nasa_19730016139_thermal_structural_meteoroid_protection_vol2.pdf",
+     "page_start": 79,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "THIS PAGE INTENTIONALLY LEFT BLANK",
+     "score": 0.3969397246837616,
+     "rank_before_rerank": 2,
+     "found_by": "How should a calculated weight of 250 units be entered on the drawing according to Table 2? (unfiltered)",
+     "content": "<table><caption><div class=\"caption\">Table B-22: WEIGHT SUMMARY (Cont)</div></caption><thead><tr><th></th><th>MATERIAL</th><th>WEIGHT (Kg/m<sup>2</sup>)</th><th>WT/MEM (Kg)</th><th>AREA (m<sup>2</sup>)</th><th>MEMBER QTY</th><th>BODY WT (Kg)</th><th>ADJUSTED WT (Kg)</th><th>TOTAL WEIGHT (Kg) \u2020</th></tr></thead><tbody><tr><td rowspan="
+    },
+    {
+     "chunk_id": "dc6ea3d223a6cee97cf841b784d6ca49",
+     "doc_id": "f905075f706c5859",
+     "file_name": "nasa_19730016139_thermal_structural_meteoroid_protection_vol2.pdf",
+     "page_start": 81,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "THIS PAGE INTENTIONALLY LEFT BLANK",
+     "score": 0.3938272297382355,
+     "rank_before_rerank": 13,
+     "found_by": "weight entry rounding rules table (unfiltered)",
+     "content": "<table><caption><div class=\"caption\">Table B-23: WEIGHT SUMMARY (Cont)</div></caption><thead><tr><th></th><th></th><th>MATERIAL</th><th>WEIGHT (Kg/m<sup>2</sup>)</th><th>WT/MEM (Kg)</th><th>AREA (m<sup>2</sup>)</th><th>MEMBER QTY</th><th>BODY WT (Kg)</th><th>AD- JUSTED WT (Kg)</th><th>TOTAL WEIGHT (Kg) \u2020</th></tr></thead><tbody><tr><td rowspan="
+    },
+    {
+     "chunk_id": "b9baebd1c113916f3e7c0b5532efc70f",
+     "doc_id": "60c182ef5037a590",
+     "file_name": "ntrs_19790025076_power_extension_package_pep_system_defin.pdf",
+     "page_start": 98,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "8.1.4 (cont'd)",
+     "score": 0.3916639983654022,
+     "rank_before_rerank": 4,
+     "found_by": "weight entry rounding rules table (unfiltered)",
+     "content": "Two data tables labeled (a) and (b) containing columns for aircraft weight and balance records, including items, part numbers, previous specific weight, spec weight, current specific weight, previous weight date, weight change, current weight, and current weight basis percentage (E, C, A). Table (a) shows a total current weight of 303.3 with a +2.3 weight change from previous date, and 40 for current weight basis. Table (b) shows a total current weight of 305.3 with a +2.0 weight change from previous date, and 41 for current weight basis. The page number 96 is printed at the bottom.\n\n(a) (b) ITEM & P/N NO. REQ. PREVIOUS SPEC. WEIGHT DATE SPEC WT. CURRENT SPEC. WEIGHT DATE PREVIOUS WEIGHT DATE WEIGHT CHANGE FROM PREVIOUS DATE CURRENT WEIGHT CURRENT WEIGHT BASIS-% E C A TOTAL 300 +4.3 304.3 301.0 +2.3 303.3 10 50 40 95 NO. REQ. PREVIOUS SPEC. WEIGHT DATE SPEC WT. CURRENT SPEC. WEIGHT DATE PREVIOUS WEIGHT DATE WEIGHT CHANGE FROM PREVIOUS DATE CURRENT WEIGHT CURRENT WEIGHT BASIS-% E C A TOTAL 304.3 -1.0 303.3 303.3 +2.0 305.3 10 49 41"
+    }
+   ],
+   "answer": "According to Table 2, for a calculated weight between 100 and 1000 units, the entry on the drawing should be formatted as XX0 [1]. Therefore, a calculated weight of 250 units should be entered on the drawing as XX0 [1].\n\nSources: [1]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "According to Table 2, for a calculated weight between 100 and 1000 units, the entry on the drawing should be formatted as XX0.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Table 2 explicitly states that for calculated weight (Units) from 100 to 1000, the entry on drawing is XX0."
+      },
+      {
+       "claim": "A calculated weight of 250 units should be entered on the drawing as XX0.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Since 250 falls between 100 and 1000, it follows from Table 2 that the entry should be XX0."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer correctly identifies that a calculated weight of 250 units falls into the 100 to 1000 range and should be entered on the drawing in the XX0 format as stated in the reference."
+    },
+    "context_relevance": {
+     "score": 0.125,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "Table 2 explicitly shows the entry format for a calculated weight between 100 and 1000, which includes 250."
+      },
+      {
+       "chunk": 2,
+       "relevant": false,
+       "why": "Mentions Table 2 in text but does not provide the specific table data needed to map 250 units to a drawing entry."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "Discusses current weight reporting to the nearest tenth pound, which is unrelated to Table 2 drawing entry rules."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "Presents a database data element definition table for the space shuttle, which is unrelated."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "Describes a table of configuration numbers and weight calculations, not Table 2 drawing entries."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Shows a weight summary table header, unrelated to Table 2 drawing representation values."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Shows another weight summary table, unrelated to Table 2."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Contains aircraft weight and balance record tables, unrelated to engineering drawing weight representation rules."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 20.3
+  },
+  {
+   "id": "q04_flowchart_part_number",
+   "kind": "flowchart",
+   "question": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+   "expected_pages": [
+    37
+   ],
+   "reference_answer": "No. If the revision is limited to correcting minor drafting or design errors, or to clarification with no effect on form, fit and function, the decision tree ends at 'Part Number Change Not Required'.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 8,
+    "found_pages": [
+     37
+    ]
+   },
+   "router": {
+    "intent": "visual",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "gp435",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "visual",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 4,
+    "k_visual": 4,
+    "doc_id": "2ef9490c603dde9e",
+    "doc_key": "gp435",
+    "queries": [
+     "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "part number change decision tree drafting error revision",
+     "does a drafting error correction require a new part number flowchart"
+    ],
+    "rerank": true,
+    "reason": "The question refers to a decision tree flowchart regarding part number changes for minor drafting errors, which is best answered by consulting both the text and visual indexes in the NASA KSC engineering drawing practices standard.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "modality": "visual",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "part number change decision tree drafting error revision",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "part number change decision tree drafting error revision",
+     "modality": "visual",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "does a drafting error correction require a new part number flowchart",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "does a drafting error correction require a new part number flowchart",
+     "modality": "visual",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "modality": "visual",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "84ac9394c53229d8d4ce8ace1aef260f",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 37,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "6.6 Changes Not Requiring Part Re-Identification",
+     "score": 0.8963948488235474,
+     "rank_before_rerank": 1,
+     "found_by": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "content": "Figure 7: Product Identifier (Part Number) Change Decision Tree. A flowchart illustrating the sequential engineering evaluation steps required to determine whether a revision to a released part necessitates a part number change based on factors such as error correction, impact on form/fit/function, requalification, interchangeability, configuration maintenance, and delivery status.\n\n```mermaid\ngraph TD\n    A[\"Engineering initiates a revision to a released part<br>(consider the part and successive next higher assemblies<br>independently)\"] --> B{\"Is the revision limited<br>to correcting minor errors in drafting or<br>design or is it limited to providing clarification with<br>no affect on form, fit,<br>and function?\"}\n    B -- Yes --> H[\"Part Number Change Not Required\"]\n    B -- No --> C{\"Will the revision<br>require part requalification, new development testing or<br>a change to operation, self test, or maintenance<br>computer programs?\"}\n    C -- Yes --> G[\"Part Number Change Required\"]\n    C -- No --> D{\"Will parts built per the<br>Revision be interchangeable with parts built per the<br>existing part definition for all production and spares<br>applications?\"}\n    D -- No --> G\n    D -- Yes --> E{\"Will the existing<br>configurations, including components, be<br>maintained on the drawing as optional configurations<br>for all production and<br>spares applications?\"}\n    E -- No --> G\n    E -- Yes --> F[\"Will parts that<br>are inspected and<br>found acceptable per the<br>existing part definition<br>(either in production or delivered) be<br>inspected and found acceptable<br>Per the revised<br>part definition?\"]\n    F -- No --> I{\"Will the revision be incorporated on<br>all parts prior to delivery?\"}\n    F -- Yes --> H\n    I -- No --> G\n    I -- Yes --> H\n\n```"
+    },
+    {
+     "chunk_id": "86683ad9891bc7d27c8dc36a94d880ac",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 35,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "6.2 Initiation of Part Number Changes",
+     "score": 0.5816848278045654,
+     "rank_before_rerank": 13,
+     "found_by": "does a drafting error correction require a new part number flowchart",
+     "content": "Engineering changes may be Incorporated and documented (without changing part number) by drawing change letter control only, up to the cut-off date established for the incorporation of changes in hardware on the first unit of a CI mission-design series, or component thereof, and providing that all such changes are made effective on CI serial number one and on. Thereafter, drawing change letter control shall continue and, in addition, part numbers shall be changed, or not changed, as required by the paragraphs below. See Figure 7 for additional information."
+    },
+    {
+     "chunk_id": "f3de7f540dba61959b8104b6589bc5fd",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 35,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "6. CHANGING PART NUMBERS",
+     "score": 0.5346965789794922,
+     "rank_before_rerank": 7,
+     "found_by": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "content": "The part number shall be changed, or not changed, as required by the following subparagraphs."
+    },
+    {
+     "chunk_id": "dda6adddb81866ea68e83c2d635eeb30",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 36,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "6.5 Changes Requiring Part Re-Identification",
+     "score": 0.5306017398834229,
+     "rank_before_rerank": 11,
+     "found_by": "does a drafting error correction require a new part number flowchart",
+     "content": "When a part, component, subassembly, or end item, which has been identified and documented by a design activity other than KSC, is altered or selected, a new part number shall be assigned to the altered or selected Item.\n\nWhen a material, process, or protective treatment is changed to such an extent that any of the conditions in a, b, or c exist.\n\nWhen a physical part, component, sub-assembly, or end item is reworked in production or retrofit by a kit into a later part number version of the item, and is completely interchangeable with all Items identified by the later part number, the physical part shall be re-identified to the part number of the later version."
+    },
+    {
+     "chunk_id": "4dca507b8d4aad3ad7013fedbd039235",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 6,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "CONTENTS",
+     "score": 0.49306631088256836,
+     "rank_before_rerank": 5,
+     "found_by": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "content": "<table><tbody><tr><td>5.2</td><td>Changes by Engineering Order ....................................................................24</td></tr><tr><td>5.3</td><td>Revisions of Engineering Drawing and Associated Lists ......................................25</td></tr><tr><td>5.4</td><td>Revisions Using PDM Revision (Change) Authorization Objects..................26</td></tr><tr><td>5.5</td><td>System Administrator Initiated Changes to Digital Data................................26</td></tr><tr><td>6.</td><td>CHANGING PART NUMBERS.....................................................................27</td></tr><tr><td>6.2</td><td>Initiation of Part Number Changes ...............................................................................27</td></tr><tr><td>6.3</td><td>Changing an Item into a Standard Part ........................................................27</td></tr><tr><td>6.4</td><td>Change in Higher Level Assembly Part Numbers.........................................28</td></tr><tr><td>6.5</td><td>Changes Requiring Part Re-Identification.....................................................28</td></tr><tr><td>6.6</td><td>Changes Not Requiring Part Re-Identification..............................................28</td></tr><tr><td>7.</td><td>CONFIGURATION IDENTIFICATION..........................................................30</td></tr><tr><td>8.</td><td>EXTERNAL PART OR IDENTIFYING NUMBER (PIN).................................30</td></tr><tr><td>APPENDIX A.</td><td>NONMANDATORY SYMBOLS ....................................................................33</td></tr><tr><td colspan="
+    },
+    {
+     "chunk_id": "287d8a9919966a9983e7473931e2968e",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 36,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "6.6 Changes Not Requiring Part Re-Identification",
+     "score": 0.4742850661277771,
+     "rank_before_rerank": 3,
+     "found_by": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "content": "The part number shall not be changed when:\n\nA new usage is found for an existing part.\n\nNone of the conditions in paragraph 6.5 are met.\n\nA commercial, vendor, subcontractor, or Government-furnished item is used (or new usage is found for the item) without alteration or selection.\n\nCaution - Use of this \"YES\" decision path is only valid early in the life cycle of the affected parts and requires a rigorous control system at both the enterprise and at any affected contractor/suppliers to ensure there are no escapes."
+    },
+    {
+     "chunk_id": "057c62a3524e0f40ab2c1500495018be",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 32,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.2 Changes by Engineering Order",
+     "score": 0.46558308601379395,
+     "rank_before_rerank": 2,
+     "found_by": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+     "content": "An EO is used for Class I Changes to an engineering drawing and only when it is impractical to revise the drawing. When an EO is released, it becomes a permanent part of the drawing to which it is applicable. Any change required to correct errors on a released EO requires the preparation of a new EO. A new EO may cancel a preceding EO in its entirety only if no other subsequent EOs are affected by the cancellation. A portion of an EO cannot be cancelled. All EOs are accounted for in the drawing revision block at the next revision release, up to and including the last release. An EO against one drawing number cannot be incorporated in another drawing number.\n\nAll EOs that are incorporated into the drawing shall be listed as INC or Incorporated in the revision table."
+    },
+    {
+     "chunk_id": "1a40b4ae15107c233f2787e9133e6f67",
+     "doc_id": "f9aa178799c49824",
+     "file_name": "ntrs_19920012254_configuration_management_plan_system_def.pdf",
+     "page_start": 47,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "DOCUMENTATION IDENTIFICATION SCHEMA FOR GHG-DEVELOPED DOCUMENTATION (CONTINUED)",
+     "score": 0.33753421902656555,
+     "rank_before_rerank": 9,
+     "found_by": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number? (unfiltered)",
+     "content": "An illustration from a document detailing the breakdown and formatting rules for a document numbering structure, consisting of the components PROG, DOC, SEQ, REV, and CHG, with descriptions for each part's length and character type.\n\nPROG - DOC - SEQ - REV. __ CHG. __\nChange Level (2 char., numeric)\nRevision Level (2 char., alphabetic)\nSequence Number (6 char., numeric, CM-assigned)\nDocument Type (6 char., alphabetic, from list below)\nProgram Title (6 char., alpha-numeric, may be abbreviation)"
+    }
+   ],
+   "answer": "According to the part number change decision tree, a revision that is limited to correcting minor errors in drafting or design with no effect on form, fit, and function does not require a new part number [1]. In the decision tree flowchart, answering \"Yes\" to this condition leads directly to the outcome stating that a part number change is not required [1].\n\nSources: [1]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "According to the part number change decision tree, a revision that is limited to correcting minor errors in drafting or design with no effect on form, fit, and function does not require a new part number.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Matches decision tree flowchart node B with 'Yes' leading to outcome H."
+      },
+      {
+       "claim": "In the decision tree flowchart, answering Yes to this condition leads directly to the outcome stating that a part number change is not required.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Directly supported by Figure 7 flowchart where B -- Yes leads to H."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer correctly states that a revision correcting minor drafting errors with no effect on form, fit, and function does not require a new part number, matching all key facts in the reference."
+    },
+    "context_relevance": {
+     "score": 0.125,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "The decision tree explicitly asks if the revision is limited to correcting minor errors in drafting and leads to a Part Number Change Not Required path."
+      },
+      {
+       "chunk": 2,
+       "relevant": false,
+       "why": "Discusses general drawing change letter control without detailing the decision tree criteria for minor drafting errors."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "Only states that part numbers shall be changed or not changed as required by subparagraphs without specific details."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "Covers rules for altered items, materials, and reworked parts rather than minor drafting errors."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "Table of contents showing document sections, not containing the answer to the specific question."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Lists general conditions for when a part number shall not be changed, but does not specifically mention minor drafting errors."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Discusses Engineering Orders (EOs) for Class I changes and correcting errors on an EO, not part number decision trees."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Illustrates a document numbering and revision structure rather than a part number change decision tree."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 21.7
+  },
+  {
+   "id": "q05_drawing_zone_symbol",
+   "kind": "drawing",
+   "question": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+   "expected_pages": [
+    40
+   ],
+   "reference_answer": "Figure A1 shows a small symbol divided by a diagonal line, with the zone in one half and the sheet number in the other (the example shows zone C2 and sheet 2), with its dimensions given in inches.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.6,
+    "n_hits": 8,
+    "found_pages": [
+     40
+    ]
+   },
+   "router": {
+    "intent": "visual",
+    "modalities": [
+     "visual",
+     "text"
+    ],
+    "modality_ok": true,
+    "doc_key": "gp435",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "visual",
+    "modalities": [
+     "visual",
+     "text"
+    ],
+    "k_text": 2,
+    "k_visual": 5,
+    "doc_id": "2ef9490c603dde9e",
+    "doc_key": "gp435",
+    "queries": [
+     "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "Sheet and Zone Locator Symbol appearance and content",
+     "Appendix A drawing sheet locator symbol structure"
+    ],
+    "rerank": true,
+    "reason": "The question asks about the visual appearance and information carried by a specific drawing symbol found in Appendix A of NASA KSC GP-435.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 2
+    },
+    {
+     "query": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 5
+    },
+    {
+     "query": "Sheet and Zone Locator Symbol appearance and content",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 2
+    },
+    {
+     "query": "Sheet and Zone Locator Symbol appearance and content",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 5
+    },
+    {
+     "query": "Appendix A drawing sheet locator symbol structure",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 2
+    },
+    {
+     "query": "Appendix A drawing sheet locator symbol structure",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 5
+    },
+    {
+     "query": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "modality": "text",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "modality": "visual",
+     "k": 5,
+     "filter": null,
+     "returned": 5
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "cd2909d6d92ffb41684d6a7228ba5d1b",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 40,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.9274457693099976,
+     "rank_before_rerank": 3,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "content": "This drawing depicts Figure A1, the Sheet/Zone Locator Symbol, from KSC-GP-435 Volume I Revision H, Appendix A (Nonmandatory Symbols). It shows an arrow-shaped locator symbol containing the text 1A with associated linear dimensions of .5625, .375, .250, and .125.\n\n{\n \"drawing_number\": \"KSC-GP-435\",\n \"revision\": \"H\",\n \"title\": \"Sheet/Zone Locator Symbol\",\n \"sheet\": \"1/2\",\n \"dimensions\": [\n  \".5625\",\n  \".250\",\n  \".125\",\n  \".375\"\n ],\n \"standards\": [\n  \"KSC-GP-435, Volume I\"\n ],\n \"symbols\": [\n  \"Sheet/Zone Locator Symbol\"\n ]\n}"
+    },
+    {
+     "chunk_id": "54d7b143a98e876d2b1abe76e3ecc0da",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 40,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.7775340676307678,
+     "rank_before_rerank": 1,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "content": "An engineering drawing example showing a Sheet/Zone Locator Symbol containing zone C2 and sheet 2, with surrounding dimension indicators of 1/2 and 1/8.\n\n{\n \"drawing_number\": \"Figure A1\",\n \"revision\": \"H\",\n \"title\": \"Sheet/Zone Locator Symbol\",\n \"sheet\": \"2\",\n \"dimensions\": [\n  \"1/2\",\n  \"1/2\",\n  \"1/8\"\n ]\n}"
+    },
+    {
+     "chunk_id": "f0c1deea036346aabba6b694c5d29729",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 23,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.7 Single, Multiple, and Sectional Views",
+     "score": 0.6105114221572876,
+     "rank_before_rerank": 2,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "content": "Views located on different sheets of drawings shall include the sheet number as well as the zone. Reference ASME Y14.3 or use Sheet/Zone Locator Symbol shown in Appendix A of this document.\n\nAn identifying letter shall only be used for one section, view, or detail on the same drawing (e.g., if section A exists, there shall be no view A or detail A).\n\nPictorial views may be shaded to enhance viewing ease when shading does not negatively impact legibility.\n\nPictorial views generated from models or design models are direct representations of the geometry. When supplemental geometry is included for any purpose as part of a model, the model geometry that represents the product shall be clearly delineated from any supplemental geometry. See ASME Y14.41.\n\nLines of variable width may be used to improve the visualization quality of the view and vary the emphasis on individual details."
+    },
+    {
+     "chunk_id": "739726bbcac4cab809973c22bfeb927f",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 40,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.6071096062660217,
+     "rank_before_rerank": 6,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "content": "This drawing illustrates Figure A4, a view title detail symbol containing a line identifier A in the upper half and sheet number 10 in the lower half, referenced with a diameter of .500 and 1/8\" callouts.\n\n{\n \"drawing_number\": \"KSC-GP-435\",\n \"revision\": \"H\",\n \"title\": \"NONMANDATORY SYMBOLS\",\n \"sheet\": \"10\",\n \"dimensions\": [\n  \"\u00d8 .500\",\n  \"1/8\\\"\"\n ],\n \"symbols\": [\n  \"Diameter symbol\",\n  \"Circle with horizontal dividing line containing letter A on top and number 10 on bottom\"\n ]\n}"
+    },
+    {
+     "chunk_id": "28b9bad0121183cadd632f195fb8c4dc",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 23,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.7 Single, Multiple, and Sectional Views",
+     "score": 0.5912553668022156,
+     "rank_before_rerank": 7,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "content": "Multiviews and sectional views shown on drawings shall be in accordance with ASME Y14.3.\n\nIsometric, pictorial, or other views may be shown on the drawings provided there is some particular advantage and clarity is not degraded.\n\nIsometric and pictorial may be used to identify components.\n\nLinear dimensions may be shown in an isometric view only if along or parallel to any one of the three axes of the isometric view.\n\nLinear dimensions not along or parallel to an axis of the isometric view are not shown.\n\nCross-reference zoning shall be used on drawings to indicate the location of an indicated section, view, or detail and to refer back to the viewing location for that section, view, or detail. Reference ASME Y14.3 or use Sheet/Zone Locator Symbol shown in Appendix A of this document."
+    },
+    {
+     "chunk_id": "1c136e2775ea7a9bd88bbce58d8ed7a8",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 41,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.4538351893424988,
+     "rank_before_rerank": 4,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "content": "The drawing shows a technical drafting symbol, specifically the Alternate Continuation Symbol (Figure A6) containing an ID number, a division number 2, and a sheet number 3, along with dimensional annotations indicating sizes such as 1/2, 1/8, and 1/4.\n\n{\n \"revision\": \"H\",\n \"title\": \"Alternate Continuation Symbol\",\n \"dimensions\": [\n  \"1/2\",\n  \"1/2\",\n  \"1/8\",\n  \"1/4\"\n ],\n \"standards\": [\n  \"KSC-GP-435, Volume I\"\n ]\n}"
+    },
+    {
+     "chunk_id": "f2db999572d8bae4f457ef1546a19f7c",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 40,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.4234253466129303,
+     "rank_before_rerank": 5,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+     "content": "This engineering drawing details Figure A3, titled Find Number/Quantity Symbol, showing the layout for DETAIL A with a scale of .500 and associated dimensional callouts of .125, .250, and .500.\n\n{\n \"drawing_number\": \"Figure A3\",\n \"revision\": \"Revision H\",\n \"title\": \"Find Number/Quantity Symbol\",\n \"sheet\": \"APPENDIX A\",\n \"scale\": \".500\",\n \"dimensions\": [\n  \".125\",\n  \".250\",\n  \".500\",\n  \".125\"\n ],\n \"standards\": [\n  \"KSC-GP-435, Volume I\"\n ]\n}"
+    },
+    {
+     "chunk_id": "849bbca73ba8a1c3f6a8fc6244d6ff43",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 26,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.10 Project Identification / Sheet Title Block",
+     "score": 0.4163232147693634,
+     "rank_before_rerank": 9,
+     "found_by": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry? (unfiltered)",
+     "content": "SHEET TITLE: The bottom half of this block contains a description of the content of the sheet. All text within this part of the block shall be 1/8 in. high. The first line shall provide a description of what is presented on the sheet (e.g., REFLECTED CEILING PLAN, FLOOR PLAN). If more than one type of information is presented on the sheet (e.g., plans, schedules, details), the most important information is identified. The second line shall provide what floor the information on the sheet is located (e.g., FLOOR 2, BASEMENT). The third line shall provide specific quadrant location information if required (e.g., ZONE 3, AREA B)."
+    }
+   ],
+   "answer": "The Sheet/Zone Locator Symbol (Figure A1) is an arrow-shaped locator symbol [1, 2]. It carries text such as \"1A\" or zone \"C2\" and sheet \"2\", with associated linear dimensions including .5625, .375, .250, .125, or 1/2 and 1/8 [1, 2].\n\nSources: [1, 2]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "The Sheet/Zone Locator Symbol (Figure A1) is an arrow-shaped locator symbol.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Chunk 1 states that Figure A1 is the Sheet/Zone Locator Symbol and shows an arrow-shaped locator symbol."
+      },
+      {
+       "claim": "It carries text such as 1A.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Chunk 1 states it contains the text 1A."
+      },
+      {
+       "claim": "It carries zone C2 and sheet 2.",
+       "supported": true,
+       "evidence_chunk": 2,
+       "note": "Chunk 2 states it contains zone C2 and sheet 2."
+      },
+      {
+       "claim": "It has associated linear dimensions including .5625, .375, .250, .125.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Chunk 1 lists associated linear dimensions of .5625, .375, .250, and .125."
+      },
+      {
+       "claim": "It has associated linear dimensions including 1/2 and 1/8.",
+       "supported": true,
+       "evidence_chunk": 2,
+       "note": "Chunk 2 lists surrounding dimension indicators of 1/2 and 1/8."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 0.5,
+     "verdict": "partially_correct",
+     "missing": "Description of the exact visual structure (a small symbol divided by a diagonal line with the zone in one half and the sheet number in the other).",
+     "wrong": "Describes it as an 'arrow-shaped' symbol.",
+     "reason": "The answer identifies what information it carries (zone and sheet number with an example like C2 and sheet 2), but incorrectly describes the symbol itself as 'arrow-shaped' instead of a symbol divided by a diagonal line."
+    },
+    "context_relevance": {
+     "score": 0.25,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "Describes the appearance and dimensions of the Sheet/Zone Locator Symbol from Appendix A."
+      },
+      {
+       "chunk": 2,
+       "relevant": true,
+       "why": "Provides an example and details of the Sheet/Zone Locator Symbol containing zone and sheet information."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "Mentions the Sheet/Zone Locator Symbol briefly but does not describe what it looks like or its detailed information."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "Describes a view title detail symbol, not the Sheet/Zone Locator Symbol."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "Discusses cross-reference zoning and references the Sheet/Zone Locator Symbol without describing it."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Describes the Alternate Continuation Symbol, not the Sheet/Zone Locator Symbol."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Describes the Find Number/Quantity Symbol, not the Sheet/Zone Locator Symbol."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Discusses sheet titles in an unrelated graphics standard document."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 21.2
+  },
+  {
+   "id": "q06_table_other_doc_sheet_size",
+   "kind": "table (other document)",
+   "question": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+   "expected_pages": [
+    17
+   ],
+   "reference_answer": "An ANSI D sheet is 22.0 by 34.0 inches; the ISO equivalent is A1 at 23.4 by 33.1 inches (594 by 841 mm).",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.4,
+    "n_hits": 8,
+    "found_pages": [
+     17
+    ]
+   },
+   "router": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "usace",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 4,
+    "k_visual": 2,
+    "doc_id": "141fccc275900a3d",
+    "doc_key": "usace",
+    "queries": [
+     "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "ANSI D drawing sheet size dimensions",
+     "standard sheet size ANSI D"
+    ],
+    "rerank": true,
+    "reason": "The question asks for the specific dimensions of a drawing sheet size from a named standard, requiring a table lookup of engineering drawing sizes.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "modality": "visual",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "ANSI D drawing sheet size dimensions",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "ANSI D drawing sheet size dimensions",
+     "modality": "visual",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "standard sheet size ANSI D",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "standard sheet size ANSI D",
+     "modality": "visual",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "5e002d25ef505fa7e7c45e5d7dd0bd08",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 17,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "2.1.1 Sheet Sizes",
+     "score": 0.8234850764274597,
+     "rank_before_rerank": 2,
+     "found_by": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "content": "<table><thead><tr><th colspan=\"2\">ANSI</th><th colspan=\"2\">ISO</th></tr><tr><th>Mark</th><th>Size in inches</th><th>Mark</th><th>Size in inches (mm)</th></tr></thead><tbody><tr><td>F</td><td>28.0 \u00d7 40.0</td><td>NA</td><td>NA</td></tr><tr><td>E</td><td>34.0 \u00d7 44.0</td><td>A0</td><td>33.1 \u00d7 46.8 (841 \u00d7 1,189 mm)</td></tr><tr><td>D</td><td>22.0 \u00d7 34.0</td><td>A1</td><td>23.4 \u00d7 33.1 (594 \u00d7 841 mm)</td></tr><tr><td>C</td><td>17.0 \u00d7 22.0</td><td>A2</td><td>16.5 \u00d7 23.4 (420 \u00d7 594 mm)</td></tr><tr><td>B</td><td>11.0 \u00d7 17.0</td><td>A3</td><td>11.7 \u00d7 16.5 (297 \u00d7 420 mm)</td></tr><tr><td>A</td><td>8.5 \u00d7 11.0</td><td>A4</td><td>8.3 \u00d7 11.7 (210 \u00d7 297 mm)</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "e8db07dc0db5127c691eaab4e7ea9318",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 17,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.1 Sheet Sizes",
+     "score": 0.638114869594574,
+     "rank_before_rerank": 1,
+     "found_by": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "content": "A/E/C projects (contract documents) shall be prepared on American National Standards Institute (ANSI) D sheets (ANSI E or F may be used for oversized drawings [e.g., installation master plans and drawings for civil works projects]). For international projects, International Organization for Standardization (ISO) A1 sheets are to be used (ISO A0 may be used for oversized drawings). Table 2-1 lists the standard sizes of ANSI and ISO sheets."
+    },
+    {
+     "chunk_id": "d6a56695c089c83061f78b6d6fdac24c",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 25,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.9 Management Block",
+     "score": 0.4930879771709442,
+     "rank_before_rerank": 7,
+     "found_by": "ANSI D drawing sheet size dimensions",
+     "content": "CHECKED BY: The name of the person who verified the data on the sheet is consistent with the design intent shall provide their information here. The format of the name provided shall be first initial, followed by a period, then full last name (e.g., J. Checker).\n\nSUBMITTED BY: The name of the Project Architect or Project Engineer shall provide their information here. The format of the name provided shall be first initial, followed by a period, then full last name (e.g., J. Submitter).\n\nSIZE: The nominal size of the sheet (e.g., ANSI D, ANSI F, ISO A1).\n\nISSUE DATE: This date shall be the month and year the project is going to advertisement. The format of the date shall be MONTH YEAR (e.g., OCTOBER 2014).\n\nSOLICITATION NO.: This section shall be filled with the solicitation for advertisement number."
+    },
+    {
+     "chunk_id": "d8ec2e8066388fdafdb19a4fe00df998",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 10,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "Figures",
+     "score": 0.48611360788345337,
+     "rank_before_rerank": 6,
+     "found_by": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "content": "<table><tbody><tr><td>7-1. Revision indicator with revision cloud. .................................................................................</td><td>76</td></tr><tr><td>7-2. Revision (Issue) block. ...........................................................................................................</td><td>77</td></tr><tr><td>7-3. Option 1 for showing more than eight revisions. .................................................................</td><td>78</td></tr><tr><td>7-4. Option 2 for showing more than eight revisions. .................................................................</td><td>79</td></tr><tr><th>Tables</th><td></td></tr><tr><td>2-1. ANSI and ISO sheet size comparison. ....................................................................................</td><td>5</td></tr><tr><td>4-1. Common welding processes. ................................................................................................</td><td>45</td></tr><tr><td>5-1. Comparison of font types. .....................................................................................................</td><td>49</td></tr><tr><td>5-2. Vertical discipline: allowable text heights. ...........................................................................</td><td>50</td></tr><tr><td>5-3. Horizontal discipline: allowable text heights. .......................................................................</td><td>50</td></tr><tr><td>5-4. Inch-pound text heights and line type scales. ......................................................................</td><td>51</td></tr><tr><td>5-5. Metric text heights and line type scales. ..............................................................................</td><td>52</td></tr><tr><td>5-6. Terminator sizing. ..................................................................................................................</td><td>54</td></tr><tr><td>5-7. Dimension element settings. ................................................................................................</td><td>67</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "6d88436d47834e50be2a85a5cf5c4d85",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 24,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "2.1.9 Management Block",
+     "score": 0.40156155824661255,
+     "rank_before_rerank": 9,
+     "found_by": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "content": "Figure 2-8, Management block from an engineering document showing a standard U.S. Army Corps of Engineers management title block with sections for district information, design firm, designer, drawer, checker, submitter, issue date, solicitation number, contract number, size, and optional fields.\n\nU.S. ARMY CORPS OF ENGINEERS _________ DISTRICT STREET ADDRESS CITY, STATE ZIP DESIGN FIRM STREET ADDRESS CITY, STATE ZIP ADDRESS 4 DESIGNED BY: J. DESIGNER DRAWN BY: J. DRAWER CHECKED BY: J. CHECKER SUBMITTED BY: J. SUBMITTER SIZE: ANSI X ISSUE DATE: MMMMMMMMM YYYY SOLICITATION NO.: XXXXXX XX X XXXX CONTRACT NO.: XXXXXX XX X XXXX OPTIONAL FIELD 1 OPTIONAL FIELD 2"
+    },
+    {
+     "chunk_id": "ebe1c3118e04dbb188e40d98c82707ad",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 5,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "Contents",
+     "score": 0.3973807096481323,
+     "rank_before_rerank": 12,
+     "found_by": "standard sheet size ANSI D",
+     "content": "<table><tr><td colspan=\"4\">Abstract .......................................................................................................................................................... ii</td></tr><tr><td colspan=\"4\">Figures and Tables.......................................................................................................................................vi</td></tr><tr><td colspan=\"4\">Preface ........................................................................................................................................................... ix</td></tr><tr><td colspan=\"4\">1 Introduction........................................................................................................................................... 1</td></tr><tr><td></td><td>1.1</td><td>Background .....................................................................................................</td><td>1</td></tr><tr><td></td><td>1.2</td><td>United States National Computer-Aided Design (CAD) Standard ................................</td><td>2</td></tr><tr><td></td><td>1.3</td><td>Objectives.......................................................................................................................</td><td>2</td></tr><tr><td></td><td>1.4</td><td>Approach .........................................................................................................................</td><td>2</td></tr><tr><td></td><td>1.5</td><td>Scope..............................................................................................................................</td><td>3</td></tr><tr><td></td><td>1.6</td><td>Essentials of Good Drafting .................................................................................          3</td></tr><tr><td></td><td>1.7</td><td>Additions/Revisions................................................................................................         4</td></tr><tr><td colspan=\"4\">2 Border and Cover Sheets..................................................................................................................... 5</td></tr><tr><td></td><td>2.1</td><td>Border Sheets .................................................................................................................</td><td>5</td></tr><tr><td></td><td></td><td>2.1.1 Sheet Sizes.........................................................................................................</td><td>5</td></tr><tr><td></td><td></td><td>2.1.2 Sheet Margins.....................................................................................................</td><td>5</td></tr><tr><td></td><td></td><td>2.1.3 Border Sheet Areas.............................................................................................</td><td>6</td></tr><tr><td></td><td></td><td>2.1.4 Production Data Area.........................................................................................</td><td>6</td></tr></table>"
+    },
+    {
+     "chunk_id": "c96ebb9745ff31e83540b253ff240b36",
+     "doc_id": "8fc4ee371e07c07f",
+     "file_name": "nasa_19740027168_fracture_control_shuttle.pdf",
+     "page_start": 116,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": ",_J\"O7_5 -",
+     "score": 0.37809431552886963,
+     "rank_before_rerank": 11,
+     "found_by": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard? (unfiltered)",
+     "content": "This engineering drawing sheet, labeled FOLDOUT FRAME B, contains multiple views, sections, and details including View D-D, View D-D Alternate Method, Section E-E, View I-I, View O-O, View N-N, and Detail H showing the door-open position actuator hinge interface. It depicts spacecraft structural components, door segments, radiators, and clearances with associated dimensions and axis references.\n\n{\n \"dimensions\": [\n  \"90.00 R PAYLOAD\",\n  \"3.00 MIN CLEARANCE\",\n  \"1.10300\"\n ]\n}"
+    },
+    {
+     "chunk_id": "9cd7a2b28edccc0c1c70ede9ec3b7a72",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 29,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.2.1 Owner/Designer Information",
+     "score": 0.36939501762390137,
+     "rank_before_rerank": 5,
+     "found_by": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+     "content": "Starting at the top left of the Cover Sheet and proceeding counterclockwise, the first information that is captured on the Cover Sheet is information about the owner and designer(s) (Figure 2-13). The Owner Communication Mark shall be presented to the far left of this section. For USACE Districts, this logo shall be the USACE Communication Mark with 1/4 in. high text directly beneath, identifying the specific District. To the right of the Owner logo, there is an area provided for designer logos. These logos could be another District's logo (using the same USACE Communication Mark, with identifying District text) or an A-E's logo. However, the Owner's logo shall always be the largest of the logos provided in this section of the Cover Sheet."
+    }
+   ],
+   "answer": "According to the USACE graphics standard, the dimensions of an ANSI D sheet are 22.0 \u00d7 34.0 inches [1]. \n\nSources:\n[1]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "The dimensions of an ANSI D sheet are 22.0 \u00d7 34.0 inches according to the USACE graphics standard.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Table in chunk 1 explicitly lists ANSI D size as 22.0 \u00d7 34.0 inches."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer provides the correct dimensions for an ANSI D sheet (22.0 x 34.0 inches) as stated in the reference, without any contradictory or missing key facts."
+    },
+    "context_relevance": {
+     "score": 0.25,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "Table 2-1 explicitly lists the size of an ANSI D sheet as 22.0 x 34.0 inches."
+      },
+      {
+       "chunk": 2,
+       "relevant": true,
+       "why": "Mentions the use of ANSI D sheets in USACE projects and refers to the table of standard sizes."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "Describes title block fields and sign-offs without providing sheet dimensions."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "Table of contents listing table titles and page numbers."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "Illustrates a management block diagram with a placeholder for size rather than specific ANSI D dimensions."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Document table of contents."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Unrelated NASA engineering drawing."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Describes cover sheet logo placement."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 22.7
+  },
+  {
+   "id": "q07_flowchart_cui",
+   "kind": "flowchart (other document)",
+   "question": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+   "expected_pages": [
+    34
+   ],
+   "reference_answer": "The process stops: the information cannot be marked as CUI. Only information that first fails the classification test under DoDI 5200.01 and then does fall within a law, regulation or government-wide policy proceeds to category identification in the DoD CUI Registry.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 8,
+    "found_pages": [
+     34
+    ]
+   },
+   "router": {
+    "intent": "visual",
+    "modalities": [
+     "visual",
+     "text"
+    ],
+    "modality_ok": true,
+    "doc_key": "usace",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 2,
+    "rank_after_rerank": 1,
+    "rerank_delta": 1,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "visual",
+    "modalities": [
+     "visual",
+     "text"
+    ],
+    "k_text": 2,
+    "k_visual": 5,
+    "doc_id": "141fccc275900a3d",
+    "doc_key": "usace",
+    "queries": [
+     "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "USACE CUI determination flowchart logic for information outside law regulation or policy",
+     "CUI identification decision tree outcome for non-qualifying information"
+    ],
+    "rerank": true,
+    "reason": "The question specifically asks about a flowchart in the USACE document regarding CUI determination, which requires searching both the visual index for the flowchart structure and the text index for accompanying context.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 5
+    },
+    {
+     "query": "USACE CUI determination flowchart logic for information outside law regulation or policy",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "USACE CUI determination flowchart logic for information outside law regulation or policy",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 5
+    },
+    {
+     "query": "CUI identification decision tree outcome for non-qualifying information",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "CUI identification decision tree outcome for non-qualifying information",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 5
+    },
+    {
+     "query": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "modality": "text",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "modality": "visual",
+     "k": 5,
+     "filter": null,
+     "returned": 5
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "8b9067bf09090bbe43e7e66e7c8e582d",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 34,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "2.3 Marking Controlled Unclassified Information (CUI) Construction Drawings",
+     "score": 0.8792213797569275,
+     "rank_before_rerank": 2,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "content": "Figure 2-19. Process flowchart for CUI determination, illustrating the decision-making process for handling classified versus CUI information based on DoDI 5200.01 standards, laws, regulations, and policies.\n\n```mermaid\ngraph TD\nSTART[\"START\"] --> Q1[\"Does the information meet the standards for classification in accordance with DoDI 5200.01?\"]\nQ1 -->|\"Yes\"| STOP1[\"STOP\"]\nSTOP1 --> G1[\"Go to DoDI 5200.01 for guidance on processing classified information.\"]\nQ1 -->|\"No\"| Q2[\"Does the information fall within a law, regulation, or government-wide policy?\"]\nQ2 -->|\"No\"| STOP2[\"STOP\"]\nSTOP2 --> G2[\"This information cannot be marked as CUI.\"]\nQ2 -->|\"Yes\"| ID[\"Identify the category(ies) the information falls within.\"]\nID --> REG[\"DoD CUI Registry<br/>https://www.dodcui.mil\"]\n```"
+    },
+    {
+     "chunk_id": "938964f7cd9b0862eb8a8c988a47a5b6",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 33,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.3 Marking Controlled Unclassified Information (CUI) Construction Drawings",
+     "score": 0.42949721217155457,
+     "rank_before_rerank": 1,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "content": "Some Department of Defense projects may require the marking of construction drawings as containing Controlled Unclassified Information (CUI). This determination shall be the result of the Project Delivery Team (PDT) going through the CUI process flowchart to decide if the project meets the criteria (Figure 2-19).\n\nIf the information is determined to fit the criteria from the flowchart, then \"CUI\" shall be included at the top and bottom of each page in the construction set of drawings. This text shall be Arial font at a height of 1/4\" (6 mm). On the Cover Sheet only, a CUI Designation Indicator shall also be included (Figure 2-20).\n\nAll text within the CUI Designation Indicator section shall be Arial and 1/8\" high. Each line in it shall contain the following information:\n\nCONTROLLED BY: Name of the DoD Component\n\nCONTROLLED BY: Name of the office creating the document"
+    },
+    {
+     "chunk_id": "634abb7c73e4b8896f39c5e2f5d449d3",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 35,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "2.3 Marking Controlled Unclassified Information (CUI) Construction Drawings",
+     "score": 0.31693339347839355,
+     "rank_before_rerank": 4,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "content": "An engineering drawing sheet layout and template example from the US Army Corps of Engineers showing a cover sheet format with designated CUI markings, CUI areas, solicitation number, contract number, issue date, volume number, and project/contract text fields.\n\n{\n \"drawing_number\": \"X-000\",\n \"notes\": [\n  \"All text within the CUI Designation Indicator section shall be Arial and 1/8\\\" high.\",\n  \"Each line in it shall contain the following information: CONTROLLED BY: Name of the DoD Component\",\n  \"CONTROLLED BY: Name of the office creating the document\",\n  \"CUI CATEGORY(IES): List category or categories of CUI contained in the document\",\n  \"DISTRIBUTION STATEMENT: Applicable distribution statement or limited dissemination control\",\n  \"POC: Name and phone number / email of point of contact (POC)\"\n ]\n}"
+    },
+    {
+     "chunk_id": "a0a29ca96d1f8bfd8bb09fa9405b4e50",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 31,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "3.4 Notice",
+     "score": 0.30806005001068115,
+     "rank_before_rerank": 9,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy? (unfiltered)",
+     "content": "Figure showing a 3D CAD modeling software interface (likely Creo Parametric) displaying a model tree on the left, a 3D block model on the right, and multiple pages or views at the bottom. Extensive International Traffic in Arms Regulations (ITAR) and Sensitive But Unclassified (SBU) legal and administrative notice text is displayed prominently in the upper portion of the drawing area.\n\nModel Tree PRT0001.PRT Annotations ITAR_NOTICE NOTE FEATURE SBU_NOTICE X_PLANE Y_PLANE Z_PLANE CS0 X_AXIS Y_AXIS Z_AXIS Extrude 1 Insert Here -- INTERNATIONAL TRAFFIC IN ARMS REGULATIONS (ITAR) NOTICE -- THIS DOCUMENT CONTAINS INFORMATION WHICH FALL UNDER THE PURVIEW OF THE U.S. MUNITIONS LIST (USML) AS DEFINED IN THE INTERNATIONAL TRAFFIC IN ARMS REGULATIONS (ITAR), 22 CFR 120-130, AND IS EXPORT CONTROLLED. IT SHALL NOT BE TRANSFERRED TO FOREIGN NATIONALS IN THE U.S. OR ABROAD, WITHOUT SPECIFIC APPROVAL OF A KNOWLEDGEABLE NASA EXPORT CONTROL OFFICAL, AND/OR UNLESS AN EXPORT LICENSE OR LICENSE EXEMPTION IS OBTAINED/AVAILABLE FROM THE UNITED STATES DEPARTMENT OF STATE. VIOLATIONS OF THESE REGULATIONS ARE PUNISHABLE BY FINE, IMPRISONMENT OR BOTH. SENSITIVE BUT UNCLASSIFIED (SBU) WARNING: THIS DOCUMENT IS SENSITIVE BUT UNCLASSIFIED (SBU). IT CONTAINS INFORMATION THAT MAY BE EXEMPT FROM PUBLIC RELEASE UNDER THE FREEDOM OF INFORMATION ACT (5 U.S.C. 552) OR OTHER APPLICABLE LAWS OR RESTRICTED FROM DISCLOSURE BASED ON NASA POLICY. IT IS TO BE CONTROLLED, STORED, HANDLED, TRANSMITTED, DISTRIBUTED, AND DISPOSED OF IN ACCORDANCE WITH NASA POLICY RELATING TO SBU INFORMATION AND IS NOT TO BE RELEASED TO THE PUBLIC OR OTHER PERSONNEL WHO DO NOT HAVE A VALID 'NEED-TO-KNOW' WITHOUT PRIOR APPROVAL OF AN AUTHORIZED NASA OFFICIAL (SEE NPR 1600.1). SAMPLE NOTES Mbd00_Star Mbd01_Front Mbd02_Right Mbd03_Top Mbd04_Back Mbd05_Left Mbd06_Bottom Wip00_Model_Only Wip01_All_Datums Wip10_Piping_Cabling Default All"
+    },
+    {
+     "chunk_id": "27215f50847b41d4e0b67528c23151ca",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 35,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.3 Marking Controlled Unclassified Information (CUI) Construction Drawings",
+     "score": 0.3011544942855835,
+     "rank_before_rerank": 3,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "content": "CONTROLLED BY: Name of the DoD Component\n\nCONTROLLED BY: Name of the office creating the document\n\nCUI CATEGORY(IES): List category or categories of CUI contained in the document\n\nDISTRIBUTION STATEMENT: Applicable distribution statement or limited dissemination control\n\nPOC: Name and phone number / email of point of contact (POC)"
+    },
+    {
+     "chunk_id": "5c4a2b6d81d55501872b48b9ac114eaa",
+     "doc_id": "5cbbbfd8f894a576",
+     "file_name": "ntrs_20150000599_functional_analysis_for_an_integrated_ca.pdf",
+     "page_start": 26,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "Receive Dynamic Information Function (F.1.2)",
+     "score": 0.2805333137512207,
+     "rank_before_rerank": 13,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy? (unfiltered)",
+     "content": "The flowchart illustrates the 'Receive dynamic information function (F.1.2)' containing three main receiving functions (F.1.2.1 for Short-Term Flight Information, F.1.2.2 for Environmental Information, and F.1.2.3 for Long-Term Flight Information) whose outputs converge into an AND gate.\n\n```mermaid\ngraph TD\n    A[\"F.1.2.1<br>Receive Short-Term Flight Information\"]\n    B[\"F.1.2.2<br>Receive Environmental Information\"]\n    C[\"F.1.2.3<br>Receive Long-Term Flight Information\"]\n    D((\"AND\"))\n    E(((\"AND\")))\n    A --> D\n    B --> D\n    C --> D\n    D --> E\n\n```"
+    },
+    {
+     "chunk_id": "7b4006a38024be55b9fee21cd4320228",
+     "doc_id": "f9aa178799c49824",
+     "file_name": "ntrs_19920012254_configuration_management_plan_system_def.pdf",
+     "page_start": 41,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "Engineering Change Request\ufffdNotice",
+     "score": 0.275314599275589,
+     "rank_before_rerank": 11,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy? (unfiltered)",
+     "content": "This diagram illustrates the process flow chart for change development within configuration management, detailing the steps involving ECR/N initiation, conflict checking, status determination, queue management, engineer notifications, unit locking, modification testing, and completion.\n\n{\n \"title\": \"Change Development\"\n}"
+    },
+    {
+     "chunk_id": "b754272fa8a62e55d303e359b6ec3908",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 32,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "2.2.5 Signature Block Area",
+     "score": 0.26332175731658936,
+     "rank_before_rerank": 6,
+     "found_by": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+     "content": "Figure 2-17. Signature block area (example signature block shown). This is a template for a US Army Corps of Engineers (USACE) signature block, specifically used by the Omaha District. It contains space for signatures and dates from various branch chiefs and section chiefs, such as Geotechnical Engineering & Sciences Branch, Design Branch, Hydrologic Engineering Branch, Engineering Division, as well as various RA, PLA, and PE sections like ARCH, CIVIL, ELECT, ENVIR, MECH, STRUCT, INTER, GEOT, and CADD Project Coord.\n\nUSACE SIGNATURE BLOCK AREA THIS PROJECT WAS DESIGNED BY THE OMAHA DISTRICT OF THE US ARMY CORPS OF ENGINEERS. THE INITIALS OR SIGNATURES AND REGISTRATION DESIGNATIONS OF INDIVIDUALS APPEAR ON THESE PROJECT DOCUMENTS WITHIN THE SCOPE OF THEIR EMPLOYMENT AS REQUIRED BY ER 1110-1-8152 SIGNATURES AFFIXED BELOW INDICATE OFFICIAL RECOMMENDATION AND APPROVAL OF DRAWINGS IN THIS SET. SUBMITTED BY: RA CHIEF: ARCH SECTION CHIEF, GEOTECHNICAL DATE ENGINEERING & SCIENCES BRANCH SUBMITTED BY: PLA CHIEF: CIVIL SECTION SUBMITTED BY: PE CHIEF: ELECT SECTION CHIEF, DESIGN BRANCH DATE SUBMITTED BY: PE CHIEF: ENVIR SECTION SUBMITTED BY: PE CHIEF: MECH SECTION CHIEF, HYDROLOGIC ENGINEERING BRANCH DATE SUBMITTED BY: PE CHIEF: STRUCT/INTER SECTION SUBMITTED BY: PE CHIEF: GEOT SECTION CHIEF, ENGINEERING DIVISION, P.E. DATE SUBMITTED BY: CADD PROJECT COORD."
+    }
+   ],
+   "answer": "If the information does not fall within a law, regulation, or government-wide policy, the process stops [1]. Under this condition, the flowchart indicates that the information cannot be marked as CUI [1]. \n\nSources: [1]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "If the information does not fall within a law, regulation, or government-wide policy, the process stops.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "The flowchart shows Q2 pointing to STOP2 when the answer is No."
+      },
+      {
+       "claim": "Under this condition, the flowchart indicates that the information cannot be marked as CUI.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "STOP2 leads to the statement 'This information cannot be marked as CUI.'"
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer correctly states that the process stops and the information cannot be marked as CUI, matching the reference."
+    },
+    "context_relevance": {
+     "score": 0.125,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "The flowchart clearly shows that if the information does not fall within a law, regulation, or government-wide policy, it stops and cannot be marked as CUI."
+      },
+      {
+       "chunk": 2,
+       "relevant": false,
+       "why": "Discusses marking construction drawings with CUI and general criteria references but does not detail the flowchart step for when information fails to meet laws or policies."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "Shows drawing sheet layouts and CUI designation indicator requirements rather than the flowchart decision process."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "Covers NASA ITAR and SBU notices on a CAD model, which is unrelated to the USACE CUI flowchart."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "Lists text fields for the CUI Designation Indicator rather than explaining the flowchart logic."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Contains a functional analysis flowchart for receiving flight and environmental information, which is unrelated."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Describes a change development process flowchart for configuration management, unrelated to CUI determinations."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Shows a USACE signature block area and template, not the CUI determination flowchart."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 22.1
+  },
+  {
+   "id": "q08_drawing_border_sheet",
+   "kind": "drawing (other document)",
+   "question": "What are the three main areas of a USACE border sheet and where is each located?",
+   "expected_pages": [
+    18
+   ],
+   "reference_answer": "The border sheet has three main areas: the Drawing Area on the left, the Production Data Area in the upper right, and the Title Block Area in the lower right.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.4,
+    "n_hits": 8,
+    "found_pages": [
+     18
+    ]
+   },
+   "router": {
+    "intent": "visual",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "usace",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "visual",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 2,
+    "k_visual": 5,
+    "doc_id": "141fccc275900a3d",
+    "doc_key": "usace",
+    "queries": [
+     "What are the three main areas of a USACE border sheet and where is each located?",
+     "USACE border sheet layout and zone locations",
+     "drawing sheet format and main area placement"
+    ],
+    "rerank": true,
+    "reason": "The question explicitly asks about the three main areas and layout of a USACE border sheet, requiring both text definitions and visual sheet layouts from the USACE graphics standard.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "What are the three main areas of a USACE border sheet and where is each located?",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "What are the three main areas of a USACE border sheet and where is each located?",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 5
+    },
+    {
+     "query": "USACE border sheet layout and zone locations",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "USACE border sheet layout and zone locations",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 5
+    },
+    {
+     "query": "drawing sheet format and main area placement",
+     "modality": "text",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "drawing sheet format and main area placement",
+     "modality": "visual",
+     "k": 5,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 5
+    },
+    {
+     "query": "What are the three main areas of a USACE border sheet and where is each located?",
+     "modality": "text",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "What are the three main areas of a USACE border sheet and where is each located?",
+     "modality": "visual",
+     "k": 5,
+     "filter": null,
+     "returned": 5
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "defcaf182b045b94325cc288cfde431e",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 18,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "2.1.3 Border Sheet Areas",
+     "score": 0.871685802936554,
+     "rank_before_rerank": 1,
+     "found_by": "What are the three main areas of a USACE border sheet and where is each located?",
+     "content": "An engineering drawing illustrating the layout of a standard border sheet, highlighting three main areas: the Drawing Area on the left with a grid, the Production Data Area in the upper right, and the Title Block Area in the lower right."
+    },
+    {
+     "chunk_id": "3b9d701b25eefa171f70550b3a44f325",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 18,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.3 Border Sheet Areas",
+     "score": 0.8451085090637207,
+     "rank_before_rerank": 3,
+     "found_by": "What are the three main areas of a USACE border sheet and where is each located?",
+     "content": "The border sheet is broken out into three main areas. These areas are the Production Data Area, the Drawing Area, and the Title Block Area (Figure 2-1). Of these three areas, only the Production Data Area is optional."
+    },
+    {
+     "chunk_id": "a052e467187ca4def2c2e9c4761d0e7b",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 8,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "Figures",
+     "score": 0.7878466248512268,
+     "rank_before_rerank": 4,
+     "found_by": "What are the three main areas of a USACE border sheet and where is each located?",
+     "content": "<table><tr><td>2-1. Three main areas of the border sheet. ...................................................................................</td><td>6</td></tr><tr><td>2-2. Production data area. ..............................................................................................................</td><td>7</td></tr><tr><td>2-3. Module and drawing block. .....................................................................................................</td><td>8</td></tr><tr><td>2-4. Examples of correctly and incorrectly sized drawing blocks. ................................................</td><td>9</td></tr><tr><td>2-5. Incorrect and correct drawing block adjacencies. .................................................................</td><td>9</td></tr><tr><td>2-6. Vertical title block. .................................................................................................................</td><td>11</td></tr><tr><td>2-7. Designer identification block with example Owner Communication Marks. ......................</td><td>12</td></tr><tr><td>2-8. Management block. ...............................................................................................................</td><td>12</td></tr><tr><td>2-9. Project Identification / Sheet Title block. .............................................................................</td><td>14</td></tr><tr><td>2-10. Sheet Identification block. ..................................................................................................</td><td>15</td></tr><tr><td>2-11. Status field. ..........................................................................................................................</td><td>16</td></tr><tr><td>2-12. Cover sheet. .........................................................................................................................</td><td>17</td></tr><tr><td>2-13. Owner/Designer information. .............................................................................................</td><td>18</td></tr><tr><td>2-14. Link between Project/Contract information on Cover Sheet and Border Sheet.</td><td>............. 18</td></tr><tr><td>2-15. Project rendering / small location map area (example rendering shown). ......................</td><td>19</td></tr><tr><td>2-16. Project/contract information (Part 2) area. .......................................................................</td><td>19</td></tr><tr><td>2-17. Signature block area (example signature block shown). ..................................................</td><td>20</td></tr><tr><td>2-18. Small project index / A-E stamps area (example index shown). .......................................</td><td>21</td></tr><tr><td>2-19. Process flowchart for CUI determination. ..........................................................................</td><td>22</td></tr></table>"
+    },
+    {
+     "chunk_id": "9509700bf6ec33a40cc542686439d37e",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 8,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "Figures",
+     "score": 0.7220048904418945,
+     "rank_before_rerank": 8,
+     "found_by": "USACE border sheet layout and zone locations",
+     "content": "<table><tr><td>2-1. Three main areas of the border sheet. ...................................................................................</td><td>6</td></tr><tr><td>2-20. Cover sheet with CUI markings (locations may vary). ........................................................</td><td>23</td></tr><tr><td>3-1. Proper orientation of detail views. ........................................................................................</td><td>25</td></tr><tr><td>3-2. Grid system described in general notes (example shown). .................................................</td><td>26</td></tr><tr><td>3-3. Typical orientation of cross sections. ...................................................................................</td><td>28</td></tr><tr><td>3-4. Orientation of roadways. .......................................................................................................</td><td>29</td></tr><tr><td>3-5. Room identifier symbol. .........................................................................................................</td><td>31</td></tr><tr><td>3-6. Room numbering example. ...................................................................................................</td><td>31</td></tr><tr><td>3-7. Door mark symbol. .................................................................................................................</td><td>32</td></tr><tr><td>3-8. Numbering of doors. ..............................................................................................................</td><td>32</td></tr><tr><td>3-9. Window identifier symbol.</td><td>..................................................................................................... 33</td></tr><tr><td>3-10. Duct labeling.</td><td>....................................................................................................................... 34</td></tr><tr><td>4-1. US Army Corps of Engineers Communication Mark (commonly known as the Corps Castle). ..................................................................................................................................</td><td>35</td></tr><tr><td>4-2. Placement of Field Operating Activity (FOA) signature in USACE Communication Mark.</td><td>.. 35</td></tr><tr><td>4-3. Drawing block title identification symbol. .............................................................................</td><td>37</td></tr><tr><td>4-4. Exaggerated scale examples.................................................................................................</td><td>38</td></tr><tr><td>4-5. Not to scale example.</td><td>............................................................................................................ 38</td></tr><tr><td>4-6. North arrow.</td><td>........................................................................................................................... 39</td></tr></table>"
+    },
+    {
+     "chunk_id": "55eb68b20265f330027d9accd5e8d099",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 20,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "2.1.5 Drawing Area",
+     "score": 0.6634401679039001,
+     "rank_before_rerank": 2,
+     "found_by": "What are the three main areas of a USACE border sheet and where is each located?",
+     "content": "This engineering illustration shows the layout of a border sheet featuring a drawing area outlined in red, a single module square in green, and a larger drawing block defined in blue. It highlights the lower left corner reference point used for placing drawing blocks on the grid system.\n\n{\n \"drawing_number\": \"X-000\"\n}"
+    },
+    {
+     "chunk_id": "d49271aef9fd800d30730bce5306a3bf",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 23,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.7 Designer Identification Block",
+     "score": 0.5009680390357971,
+     "rank_before_rerank": 7,
+     "found_by": "USACE border sheet layout and zone locations",
+     "content": "The Designer Identification Block (Figure 2-7) contains the logo and/or name of the agency that is the owner of the sheet. The Owner Communication Mark is inserted into the border to represent the owner of the information (typically the Issuing Agency responsible for the project). No modification of either the symbology or text within the Communication Mark shall be allowed. Designers shall refrain from reducing the size of the Communication Mark to add text identifying a specific organization/site within the Designer Identification Block. Instead, that information shall be added to the Management Block.\n\nExample: Using the US Army Corps of Engineers Communication Mark only in the Designer Identification Block provides for consistency within USACE and eliminates duplicating information contained elsewhere on the Border Sheet (see Section 4.1)."
+    },
+    {
+     "chunk_id": "0e4962594cd3d3731bde36cf9fa234dc",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 28,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "2.1.12 Status",
+     "score": 0.47021007537841797,
+     "rank_before_rerank": 9,
+     "found_by": "USACE border sheet layout and zone locations",
+     "content": "Figure 2-11 diagram illustrating the Status field layout on an engineering border sheet. It shows a sheet ID block containing 'SHEET ID', 'BLDG_ID', and '000', with a vertical status placeholder field labeled '%STATUS%' running along the right side."
+    },
+    {
+     "chunk_id": "e80d88b431789ba6f77fa2b8bc057013",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 30,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "2.2.2 Project/Contract Information (Part 1)",
+     "score": 0.41744986176490784,
+     "rank_before_rerank": 15,
+     "found_by": "What are the three main areas of a USACE border sheet and where is each located? (unfiltered)",
+     "content": "An engineering drawing title block template containing placeholders for project/contract information and sheet titles, enclosed within a bold rectangular border.\n\nPROJECT/CONTRACT LOCATION 1 PROJECT/CONTRACT DESCRIPTION 2 PROJECT/CONTRACT DESCRIPTION / IDENTIFIER 3 PROJECT/CONTRACT IDENTIFIER IF NEEDED 4 SHEET TITLE 1 SHEET TITLE 2 SHEET TITLE 3"
+    }
+   ],
+   "answer": "The three main areas of a USACE border sheet are the Drawing Area, the Production Data Area, and the Title Block Area [1, 2]. Regarding their locations:\n- The **Drawing Area** is located on the left side and includes a grid [1].\n- The **Production Data Area** is located in the upper right [1].\n- The **Title Block Area** is located in the lower right [1].\nOf these three areas, only the Production Data Area is optional [2].\n\nSources: [1], [2]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "The three main areas of a USACE border sheet are the Drawing Area, the Production Data Area, and the Title Block Area.",
+       "supported": true,
+       "evidence_chunk": 2,
+       "note": "Supported by chunk 2 which lists these three areas as the main areas of the border sheet."
+      },
+      {
+       "claim": "The Drawing Area is located on the left side and includes a grid.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Supported by chunk 1 which states the Drawing Area is on the left with a grid."
+      },
+      {
+       "claim": "The Production Data Area is located in the upper right.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Supported by chunk 1 which places the Production Data Area in the upper right."
+      },
+      {
+       "claim": "The Title Block Area is located in the lower right.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Supported by chunk 1 which places the Title Block Area in the lower right."
+      },
+      {
+       "claim": "Only the Production Data Area is optional among these three areas.",
+       "supported": true,
+       "evidence_chunk": 2,
+       "note": "Supported by chunk 2 which states that of the three areas, only the Production Data Area is optional."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer accurately lists all three main areas of a USACE border sheet along with their correct locations as specified in the reference, and correctly includes additional correct details."
+    },
+    "context_relevance": {
+     "score": 0.25,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "It identifies the three main areas of a border sheet and states their locations."
+      },
+      {
+       "chunk": 2,
+       "relevant": true,
+       "why": "It lists the three main areas of the border sheet."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "It is a table of contents entry and does not provide locations."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "It is a table of contents snippet unrelated to the question."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "It describes specific drawing blocks and modules rather than the three main areas."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "It discusses the Designer Identification Block rather than the three main areas."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "It focuses on the Status field layout and sheet ID block."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "It displays a title block template instead of the three main border areas."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 27.3
+  },
+  {
+   "id": "q09_compare_text_height",
+   "kind": "compare (two documents)",
+   "question": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard.",
+   "expected_pages": [
+    19,
+    62
+   ],
+   "reference_answer": "NASA GP-435 requires a minimum title height of .18 inch (5 mm) on all sheet sizes. USACE sets the title text height at 0.1875 inch (3/16 inch, 4.7625 mm, 5 mm architectural metric) for both the vertical and horizontal disciplines. The two values are essentially the same, about 5 mm.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.8,
+    "n_hits": 8,
+    "found_pages": [
+     19,
+     62
+    ]
+   },
+   "router": {
+    "intent": "compare",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "any",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 2,
+    "rank_after_rerank": 1,
+    "rerank_delta": 1,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "compare",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 6,
+    "k_visual": 2,
+    "doc_id": null,
+    "doc_key": "any",
+    "queries": [
+     "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard.",
+     "Compare minimum title letter height in NASA GP-435 and USACE graphics standard",
+     "Title block lettering size comparison between NASA and USACE drawing standards"
+    ],
+    "rerank": true,
+    "reason": "This is a comparison question looking for specific height values in multiple named standards, requiring both text and visual search across the documents.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard.",
+     "modality": "text",
+     "k": 6,
+     "filter": null,
+     "returned": 6
+    },
+    {
+     "query": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard.",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "Compare minimum title letter height in NASA GP-435 and USACE graphics standard",
+     "modality": "text",
+     "k": 6,
+     "filter": null,
+     "returned": 6
+    },
+    {
+     "query": "Compare minimum title letter height in NASA GP-435 and USACE graphics standard",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    },
+    {
+     "query": "Title block lettering size comparison between NASA and USACE drawing standards",
+     "modality": "text",
+     "k": 6,
+     "filter": null,
+     "returned": 6
+    },
+    {
+     "query": "Title block lettering size comparison between NASA and USACE drawing standards",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "3c3536917379c4e8504731f5514e2e9b",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 62,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "5.1.2 Text Height",
+     "score": 0.7587229609489441,
+     "rank_before_rerank": 6,
+     "found_by": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard. (unfiltered)",
+     "content": "<table><caption><div class=\"caption\">Table 5-2. Vertical discipline: allowable text heights.</div></caption><tbody><tr><th>Units</th><th>Actual</th><th>International Feet (Architectural)</th><th>Survey Feet (Architectural)</th><th>Actual (metric)</th><th>Architectural (metric)</th></tr><tr><th>Normal text height</th><td>0.09375&quot;</td><td>3/32&quot;</td><td>N/A</td><td>2.38125 mm</td><td>2.4 mm</td></tr><tr><th>Subtitle height</th><td>0.125&quot;</td><td>1/8&quot;</td><td>N/A</td><td>3.175 mm</td><td>3 mm</td></tr><tr><th>Title text height</th><td>0.1875&quot;</td><td>3/16&quot;</td><td>N/A</td><td>4.7625 mm</td><td>5 mm</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "8dd7050431edcf836a404d56f2deb0b1",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 62,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "5.1.2 Text Height",
+     "score": 0.7569640874862671,
+     "rank_before_rerank": 10,
+     "found_by": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard. (unfiltered)",
+     "content": "<table><caption><div class=\"caption\">Table 5-3. Horizontal discipline: allowable text heights.</div></caption><tbody><tr><th>Units</th><th>Actual</th><th>International Feet (Civil)</th><th>Survey Feet (Civil)</th><th>Actual (metric)</th><th>Civil (metric)</th></tr><tr><th>Normal text height</th><td>0.125&quot;</td><td>0.125&quot;</td><td>0.125 si</td><td>3.175 mm</td><td>3 mm</td></tr><tr><th>Subtitle height</th><td>0.125&quot;</td><td>0.125&quot;</td><td>0.125 si</td><td>3.175 mm</td><td>3 mm</td></tr><tr><th>Title text height</th><td>0.1875&quot;</td><td>0.1875&quot;</td><td>0.1875 si</td><td>4.7625 mm</td><td>5 mm</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "8a3b298c955258712672dfbc7153fd95",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 19,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.7274827361106873,
+     "rank_before_rerank": 2,
+     "found_by": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard. (unfiltered)",
+     "content": "<table><thead><tr><th rowspan=\"2\">Item on Drawing</th><th colspan=\"2\">Minimum Letter or Number Height</th></tr><tr><th colspan=\"2\">Drawing Size</th></tr><tr><th></th><th>A and B inch (mm)</th><th>C, D, E, F, and J inch (mm)</th></tr></thead><tbody><tr><td>Drawing number</td><td>.25 (6)</td><td>.25 (6)</td></tr><tr><td>Title</td><td>.18 (5)</td><td>.18 (5)</td></tr><tr><td>Subtitle and view titles</td><td>.09 (2)</td><td>.12 (3)</td></tr><tr><td>List of notes (heading)</td><td>.12 (3)</td><td>.18 (5)</td></tr><tr><td>Field of drawing notes and revisions</td><td>.06 (1.5)</td><td>.12 (3)</td></tr><tr><td>Title block entries</td><td>.09 (2)<br>.12 (3) preferred</td><td>.09 (2)<br>.12 (3) preferred</td></tr><tr><td>Parts list</td><td>.06 (1.5)</td><td>.12 (3)</td></tr><tr><td>Find number</td><td>.06 (1.5)</td><td>.12 (3)</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "ac3cd852927e6a1ca2395037842a3fa6",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 62,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.1.2 Text Height",
+     "score": 0.6321330666542053,
+     "rank_before_rerank": 3,
+     "found_by": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard. (unfiltered)",
+     "content": "The minimum text height for dimensions, notes, callouts, table/schedule text, and general text in plotted files is 3/32 in. (2.4 mm). Title and subtitles shall be plotted equivalent to 3/16 in. (5 mm) and 1/8 in. (3 mm) lettering size, respectively. The text height and text width shall be assigned equal number values. Line spacing shall be equal to one-half of the text height."
+    },
+    {
+     "chunk_id": "b383907b7a446c6b1a6a43533cfc23fb",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 49,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.3.2 Drawing Block Title Text",
+     "score": 0.4903820753097534,
+     "rank_before_rerank": 4,
+     "found_by": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard. (unfiltered)",
+     "content": "All text placed in the drawing block title shall be Arial. The height of the text within the bubble and on the drawing area title line shall be 3/16 in. The scale text underneath the drawing block title line shall be 3/32 in."
+    },
+    {
+     "chunk_id": "30646427bd9ce977804c9b0ea1a5e5fd",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 49,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "4.2.3.1 Drawing Block Title Identification and Placement",
+     "score": 0.45118770003318787,
+     "rank_before_rerank": 1,
+     "found_by": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard. (unfiltered)",
+     "content": "This image illustrates a standard architectural or engineering drawing block title identification symbol showing a detailed breakdown of text heights, spacing guidelines, graphic scale, and structural layout requirements for plan, detail, section, and elevation titles."
+    },
+    {
+     "chunk_id": "78fa30a91eb787a5b5b16a5e1cbf16cb",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 62,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.1.2 Text Height",
+     "score": 0.4292846620082855,
+     "rank_before_rerank": 11,
+     "found_by": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard. (unfiltered)",
+     "content": "To avoid confusion of the word minimum, Table 5-2 shows the allowable text height variations from paragraph above for all architectural or vertical disciplines (Hazardous Materials, Structural, Architectural, Interiors, Fire Protection, Plumbing, Mechanical, Electrical, Telecommunications, Resource, Other Disciplines, and Operations). Table 5-3 shows the allowable text height variations for civil or horizontal disciplines (General, Survey/Mapping, Civil, Geotechnical, and Landscape). Text heights for symbols, line styles, and text within the border shall follow the heights listed in Table 5-3, regardless of the discipline.\n\nTable 5-4 lists recommended text heights for common inch-pound scales, as well as line-type scale factors for those scales. Table 5-5 lists recommended text heights for common metric scales."
+    },
+    {
+     "chunk_id": "8ffae513e752e026ec86d4be69ca4eac",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 19,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.4174245595932007,
+     "rank_before_rerank": 7,
+     "found_by": "Compare minimum title letter height in NASA GP-435 and USACE graphics standard (unfiltered)",
+     "content": "Repeated item numbers (items initially called out elsewhere) shall be indicated as reference either within brackets or by the word \"REF.\"\n\nSymbology used on government design activity drawings that is not defined in accordance with ASME Y14.100, a referenced standard in this document, or defined Appendix A, Nonmandatory Symbols of this document shall be shown in a legend located on the drawing sheet where the drawing symbol is used or in a legend located on the first page of the drawing.\n\nMinimum letter and number lettering height shall be in accordance with Table 1.\n\nDrawings or data sets based on this standard should contain a note or reference as follows: \"THIS DRAWING SHALL BE INTERPRETED IN ACCORDANCE WITH ASME Y14.100.\"\n\nThe scale under a drawing view shall take precedence of the drawing sheet scale no matter how views are on the drawing sheet."
+    }
+   ],
+   "answer": "In the NASA GP-435 standard, the minimum title letter height is .18 in (5 mm) for drawing sizes A, B, C, D, E, F, and J [3]. In the USACE standard, the title text height is specified as 0.1875\" (4.7625 mm actual, or 5 mm metric/architectural/civil) for both vertical and horizontal disciplines [1, 2], and is also stated as 3/16 in. for drawing block title text [5]. Therefore, the title heights are essentially identical between the two standards, measuring approximately 0.18 in to 0.1875 in (or 5 mm in metric).\n\nSources: [1], [2], [3], [5]",
+   "contains_ok": true,
+   "refused": false,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "In the NASA GP-435 standard, the minimum title letter height is .18 in (5 mm) for drawing sizes A, B, C, D, E, F, and J.",
+       "supported": true,
+       "evidence_chunk": 3,
+       "note": "Table 1 in NASA GP-435 specifies a title height of .18 (5) for all listed drawing size columns."
+      },
+      {
+       "claim": "In the USACE standard, the title text height is specified as 0.1875\" (4.7625 mm actual, or 5 mm metric/architectural/civil) for both vertical and horizontal disciplines.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Table 5-2 and Table 5-3 confirm title text height is 0.1875\" / 4.7625 mm / 5 mm for both vertical and horizontal disciplines."
+      },
+      {
+       "claim": "In the USACE standard, the title text height is also stated as 3/16 in. for drawing block title text.",
+       "supported": true,
+       "evidence_chunk": 5,
+       "note": "Text on page 49 states that the height of the text within the bubble and on the drawing area title line shall be 3/16 in."
+      },
+      {
+       "claim": "The title heights are essentially identical between the two standards, measuring approximately 0.18 in to 0.1875 in (or 5 mm in metric).",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Derived from comparing NASA's .18 in (5 mm) with USACE's 0.1875 in (5 mm metric)."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "correct",
+     "missing": "",
+     "wrong": "",
+     "reason": "The answer accurately compares the minimum title letter height in the NASA GP-435 standard (0.18 inch / 5 mm) with the title text height in the USACE standard (0.1875 inch / 3/16 inch / ~5 mm) and notes they are essentially the same, fully matching the reference facts without any contradictions."
+    },
+    "context_relevance": {
+     "score": 0.625,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": true,
+       "why": "Provides the title text height for the USACE standard."
+      },
+      {
+       "chunk": 2,
+       "relevant": true,
+       "why": "Provides the title text height for the USACE standard."
+      },
+      {
+       "chunk": 3,
+       "relevant": true,
+       "why": "Provides the minimum title letter height for the NASA GP-435 standard."
+      },
+      {
+       "chunk": 4,
+       "relevant": true,
+       "why": "Provides text height details for titles in the USACE standard."
+      },
+      {
+       "chunk": 5,
+       "relevant": true,
+       "why": "Provides text height specifications for drawing block titles in the USACE standard."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Describes an image layout rather than providing specific title letter heights."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Explains table contents and discipline variations without giving specific title heights."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Discusses general drawing notes and references rather than specific title letter heights."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 22.1
+  },
+  {
+   "id": "q10_out_of_scope",
+   "kind": "out of scope",
+   "question": "What is the recommended tire pressure for a 2019 Toyota Corolla?",
+   "expected_pages": [],
+   "reference_answer": "The documents do not contain this information; the answer should say so instead of inventing a value.",
+   "retrieval": {
+    "hit_rank": null,
+    "hit_at_k": false,
+    "mrr": 0.0,
+    "recall_at_k": null,
+    "precision_at_k": 0.0,
+    "n_hits": 8,
+    "found_pages": []
+   },
+   "router": {
+    "intent": "out_of_scope",
+    "modalities": [
+     "text"
+    ],
+    "modality_ok": true,
+    "doc_key": "any",
+    "doc_filter_ok": true,
+    "n_queries": 1,
+    "rank_before_rerank": null,
+    "rank_after_rerank": null,
+    "rerank_delta": null,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "out_of_scope",
+    "modalities": [
+     "text"
+    ],
+    "k_text": 5,
+    "k_visual": 3,
+    "doc_id": null,
+    "doc_key": "any",
+    "queries": [
+     "What is the recommended tire pressure for a 2019 Toyota Corolla?"
+    ],
+    "rerank": true,
+    "reason": "The question is about automotive maintenance for a specific consumer car model, which is unrelated to engineering drawing standards or the corpus.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "What is the recommended tire pressure for a 2019 Toyota Corolla?",
+     "modality": "text",
+     "k": 5,
+     "filter": null,
+     "returned": 5
+    },
+    {
+     "query": "What is the recommended tire pressure for a 2019 Toyota Corolla?",
+     "modality": "visual",
+     "k": 3,
+     "filter": null,
+     "returned": 3
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "82159af03bb0993251250ea6a06f2f92",
+     "doc_id": "1a07328b978ecb17",
+     "file_name": "ntrs_19990036744_flammability_odor_offgassing_and_compati.pdf",
+     "page_start": 21,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.1 UPWARD FLAME PROPAGATION (TEST 1)",
+     "score": 0.47234147787094116,
+     "rank_before_rerank": 5,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "NOTES: Pressureswere 14.3 psi(98.7 kPa)for25.9 percentoxygenand 14.7 psi (101.3 kPa) for20.9 percent oxygen.\n\nData are from 10replicatetests.\n\nDetailedinformationonmatedalidentityis providedinAppendixC."
+    },
+    {
+     "chunk_id": "0c3697d0c38b84119a800e8a8359f0fa",
+     "doc_id": "67e755da2492b442",
+     "file_name": "ntrs_20100036778_composite_overwrapped_pressure_vessels_c.pdf",
+     "page_start": 65,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "Kaiser Measurements: SN001",
+     "score": 0.35829806327819824,
+     "rank_before_rerank": 6,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "A scatter plot showing Tensile Strain (%) on the y-axis ranging from 0 to 0.3, versus Band (counting from boss) on the x-axis ranging from 0 to 35. Two datasets are displayed: one at 1000 psi represented by blue diamonds, and another at 0 psi represented by green circles with error bars. Text annotations denote averages for bands 6-14 and 22-30 for both pressure conditions.\n\n0.3 0.25 0.2 0.15 0.1 0.05 0 0 boss 5 10 15 20 25 30 35 boss Band (counting from boss) Tensile Strain (%) 1000 psi bands 6-14 average = 0.2619% bands 22-30 average = 0.2545% 0 psi bands 6-14 average = 0.1002% bands 22-30 average = 0.0943%"
+    },
+    {
+     "chunk_id": "074aa6250404b736c65d51871fd95cd9",
+     "doc_id": "f905075f706c5859",
+     "file_name": "nasa_19730016139_thermal_structural_meteoroid_protection_vol2.pdf",
+     "page_start": 15,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "Factors",
+     "score": 0.35742151737213135,
+     "rank_before_rerank": 8,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "<table><tbody><tr><td></td><th>F psi (MN/m 2 )</th><th>F psi (MN/rr, 2 )</th></tr><tr><th>Room Temp.</th><td>39,000(268.9)</td><td>54,000(372.3)</td></tr><tr><th>Methane -260\u00b0F</th><td>43,500(299.9)</td><td>61,700(425.4)</td></tr><tr><th>F2-FLOX -306\u00b0F</th><td>44,900(309.6)</td><td>64,800(446.8)</td></tr><tr><th>H? -423\u00b0F</th><td>51,900(357.8)</td><td>75,600(521.2)</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "b16594a1547321c034e59dfeb4ee3365",
+     "doc_id": "67e755da2492b442",
+     "file_name": "ntrs_20100036778_composite_overwrapped_pressure_vessels_c.pdf",
+     "page_start": 35,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "Stress Ratio of Orbiter COPV",
+     "score": 0.30154430866241455,
+     "rank_before_rerank": 1,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "BDS | Space Exploration | Engineering & Mission Assurance\n\nFor the existing Orbiter vessels, at operating pressure, what is the stress ratio are the Kevlar fiber?\n\nConsider 26'' Tanks:\n\nThree tanks were burst to determine\n\nFor operating pressure = 4500 psi, stress ratio ~ 0.47\n\nReliability estimates at these stress ratios for the existing Kevlar database gives risk less than 1:1 million (i.e. at least 6 '9's').\n\nConsider 40'' Tanks:\n\nBurst Pressure of SN 002: 8,010 psia\n\nBurst Pressure of SN 011: 7,667 psia\n\nOperating pressure at 4875 psia (OMS) stress ratio SR = 64%\n\nOperating pressure at 4500 psia (MPS) stress ratio SR = 53%\n\nNot acceptable reliability estimates"
+    },
+    {
+     "chunk_id": "11b0d02995d09a80cbe3dcfaebdabe2c",
+     "doc_id": "8fc4ee371e07c07f",
+     "file_name": "nasa_19740027168_fracture_control_shuttle.pdf",
+     "page_start": 191,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": ",_J\"O7_5 -",
+     "score": 0.30095112323760986,
+     "rank_before_rerank": 4,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "An engineering drawing showing an aircraft landing gear assembly, including main strut, drag brace, torque links, tires, and ground line reference. Includes multiple auxiliary views such as View B-B, Detail A, and Detail A-A.\n\n{\n \"scale\": \"1/4\",\n \"dimensions\": [\n  \"18.00\",\n  \"2.50\",\n  \"13.50\",\n  \"8.40 ROLLING RADIUS\",\n  \"44.5 x 16-21 TIRES\"\n ]\n}"
+    },
+    {
+     "chunk_id": "de6da4b6f42ec2a52e18deaf17a4468e",
+     "doc_id": "c1dc895e0a605a52",
+     "file_name": "ntrs_19980236949_aeronautical_engineering_a_continuing_bi.pdf",
+     "page_start": 75,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "Author",
+     "score": 0.2981782853603363,
+     "rank_before_rerank": 3,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "Runways; Coefficient of Friction; Parements; Tires; C-123 Aircraft\n\n199S_2236g_I NASA Langley Research Center, Hampton, VA USA\n\nHeat-'-fra_fe, r and Pressure Measurements on a Flat-Face CyJinder at a Mach Number Range of 2\u00b049 t_ 4,44\n\nBurbank, Paige B., NASA Langley Research Center, USA; Stallings, Robert L., Jr., NASA Langley Research Center, USA; Aug. 1959; 24p; In English\n\nReport No.(s): NASA-TM-X- 19; No Copyright; Avail: CASI; A03, Hardcopy; A01, Microfiche"
+    },
+    {
+     "chunk_id": "d0b469e65204c4ad2645fef5ebcbd1ce",
+     "doc_id": "1cebd18f25b94216",
+     "file_name": "ntrs_20260011924_hsmd_400_volume_02_moon_base.pdf",
+     "page_start": 78,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "5.2.2 Pressurized Rover",
+     "score": 0.2755074203014374,
+     "rank_before_rerank": 2,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "An isometric line drawing illustration depicting a Japan-provided Pressurized Rover designed to support crew habitation, utilization, and operations for lunar surface missions, featuring a six-wheeled chassis and a large pressurized cabin."
+    },
+    {
+     "chunk_id": "ccc77cf0f2b5c3022ecc8daeffcdfdb3",
+     "doc_id": "a3ec68d88d9cd7c5",
+     "file_name": "ntrs_20220013822_guidebook_for_the_design_and_analysis_of.pdf",
+     "page_start": 34,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "8.0 References",
+     "score": 0.26787978410720825,
+     "rank_before_rerank": 7,
+     "found_by": "What is the recommended tire pressure for a 2019 Toyota Corolla? (unfiltered)",
+     "content": "NASA Standard 5019A (2019): \"Nondestructive Evaluation Requirements for Fracture-Critical Metallic Components,\" 2019.\n\nNDE Capabilities Data Book (1997), 3 rd Edition, Nondestructive Testing and Information Analysis Center (NTIAC), prepared by Rummel, W. D., Matzkanin, G. A.\n\nParker, P.; Koshti, A.; Forsyth, D.; Suits, M.; Walker, J.; and Prosser, W. (2022): \"A Survey of NASA Standard Nondestructive Evaluation (NDE),\" NASA TM-20220013820.\n\nRummel, W. D. (1982): \"Recommended Practice for Demonstration of Nondestructive Evaluation (NDE) Reliability on Aircraft Production Parts,\" Materials Evaluation, 40.\n\nSafizadeh, M. S.; Forsyth, D. S.; and Fahr, A. (2004): \"The Effect of Flaw Size Distribution on the Estimation of POD,\" Insight, 46, 6."
+    }
+   ],
+   "answer": "The provided chunks do not contain information about the recommended tire pressure for a 2019 Toyota Corolla. The closest chunk containing tire or pressure data is chunk [1], which mentions test pressures of 14.3 psi (98.7 kPa) and 14.7 psi (101.3 kPa) for flammability tests.\n\nSources: [1]",
+   "contains_ok": true,
+   "refused": true,
+   "refusal_ok": true,
+   "judge": {
+    "faithfulness": {
+     "score": 1.0,
+     "claims": [
+      {
+       "claim": "The provided chunks do not contain information about the recommended tire pressure for a 2019 Toyota Corolla.",
+       "supported": true,
+       "evidence_chunk": 0,
+       "note": "Correctly notes the absence of information in the context regarding a 2019 Toyota Corolla tire pressure."
+      },
+      {
+       "claim": "The closest chunk containing tire or pressure data is chunk [1].",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Chunk 1 contains pressure values."
+      },
+      {
+       "claim": "Chunk 1 mentions test pressures of 14.3 psi (98.7 kPa) and 14.7 psi (101.3 kPa) for flammability tests.",
+       "supported": true,
+       "evidence_chunk": 1,
+       "note": "Directly supported by chunk [1]."
+      }
+     ],
+     "error": null
+    },
+    "correctness": {
+     "score": 1.0,
+     "verdict": "refused",
+     "missing": "",
+     "wrong": "",
+     "reason": "The reference states that the documents do not contain the information and the answer correctly declines to provide a tire pressure value, adhering to the instruction."
+    },
+    "context_relevance": {
+     "score": 0.0,
+     "chunks": [
+      {
+       "chunk": 1,
+       "relevant": false,
+       "why": "Discusses oxygen and pressure levels in a technical document, unrelated to car tire pressure."
+      },
+      {
+       "chunk": 2,
+       "relevant": false,
+       "why": "Contains data on tensile strain and pressure vessels, unrelated to car tire pressure."
+      },
+      {
+       "chunk": 3,
+       "relevant": false,
+       "why": "Provides material properties at various temperatures and pressures, unrelated to car tire pressure."
+      },
+      {
+       "chunk": 4,
+       "relevant": false,
+       "why": "Discusses operating and burst pressures for spacecraft pressure vessels, unrelated to car tires."
+      },
+      {
+       "chunk": 5,
+       "relevant": false,
+       "why": "Shows an aircraft landing gear assembly drawing with tire dimensions, not a car tire pressure recommendation."
+      },
+      {
+       "chunk": 6,
+       "relevant": false,
+       "why": "Lists literature regarding aircraft runways and heat transfer, unrelated to a 2019 Toyota Corolla."
+      },
+      {
+       "chunk": 7,
+       "relevant": false,
+       "why": "Shows a drawing of a lunar pressurized rover, unrelated to a 2019 Toyota Corolla."
+      },
+      {
+       "chunk": 8,
+       "relevant": false,
+       "why": "Lists NASA standards and references for nondestructive evaluation, unrelated to car tire pressure."
+      }
+     ],
+     "error": null
+    }
+   },
+   "seconds": 16.3
+  }
+ ]
+}

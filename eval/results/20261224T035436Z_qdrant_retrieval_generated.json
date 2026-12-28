@@ -1,0 +1,1162 @@
+{
+ "run": {
+  "timestamp": "2026-12-24T03:54:36+00:00",
+  "store": "qdrant",
+  "mode": "retrieval",
+  "router": true,
+  "k": 5,
+  "golden": [
+   "questions_generated.json"
+  ]
+ },
+ "summary": {
+  "n_questions": 6,
+  "hit_at_5": 1.0,
+  "mrr": 1.0,
+  "recall_at_5": 1.0,
+  "precision_at_5": 0.208,
+  "router_modality_ok": 1.0,
+  "router_doc_filter_ok": 1.0,
+  "rerank_mean_delta": 0.167
+ },
+ "rows": [
+  {
+   "id": "gen_141fccc2_62b8616f",
+   "kind": "text (generated)",
+   "question": "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+   "expected_pages": [
+    42
+   ],
+   "reference_answer": "The ground floor shall be designated as the first floor (e.g., FLOOR 1, FIRST FLOOR, F1, etc.), and the floor below the first floor is considered to be the first basement (e.g., BASEMENT 1, B1, etc.).",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.25,
+    "n_hits": 4,
+    "found_pages": [
+     42
+    ]
+   },
+   "router": {
+    "intent": "fact",
+    "modalities": [
+     "text"
+    ],
+    "modality_ok": true,
+    "doc_key": "usace",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "fact",
+    "modalities": [
+     "text"
+    ],
+    "k_text": 4,
+    "k_visual": 0,
+    "doc_id": "141fccc275900a3d",
+    "doc_key": "usace",
+    "queries": [
+     "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+     "floor level designation ground floor USACE",
+     "basement and ground floor naming convention USACE"
+    ],
+    "rerank": true,
+    "reason": "The question asks for a specific designation rule from a named standard document, which can be answered using text search.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "floor level designation ground floor USACE",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "basement and ground floor naming convention USACE",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "62b8616f974e91b8b1a1ac2428309152",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 42,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "3.3.2 Numbering of Floors",
+     "score": 0.874405026435852,
+     "rank_before_rerank": 1,
+     "found_by": "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+     "content": "The ground floor shall be designated as the first floor (e.g., FLOOR 1, FIRST FLOOR, F1, etc.). All occupied floors above the first floor are to be numbered sequentially upward. The floor below the first floor is considered to be the first basement (e.g., BASEMENT 1, B1, etc.). Subsequent floors below the first basement are numbered sequentially. The topmost floor of the building that does not contain office or habitable space is designated as the attic (typically this area contains structural framing and HVAC equipment/ducts). The area above the topmost floor is designated as the roof (ROOF, or ROOF1 [R1], ROOF2 [R2], etc. if you have roofs at different elevations)."
+    },
+    {
+     "chunk_id": "849bbca73ba8a1c3f6a8fc6244d6ff43",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 26,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.10 Project Identification / Sheet Title Block",
+     "score": 0.5373682379722595,
+     "rank_before_rerank": 2,
+     "found_by": "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+     "content": "SHEET TITLE: The bottom half of this block contains a description of the content of the sheet. All text within this part of the block shall be 1/8 in. high. The first line shall provide a description of what is presented on the sheet (e.g., REFLECTED CEILING PLAN, FLOOR PLAN). If more than one type of information is presented on the sheet (e.g., plans, schedules, details), the most important information is identified. The second line shall provide what floor the information on the sheet is located (e.g., FLOOR 2, BASEMENT). The third line shall provide specific quadrant location information if required (e.g., ZONE 3, AREA B)."
+    },
+    {
+     "chunk_id": "ea3ef3958eeb38268ea54c3317ba8639",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 42,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "3.3.3 Numbering of Rooms",
+     "score": 0.4587338864803314,
+     "rank_before_rerank": 3,
+     "found_by": "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+     "content": "All floor plans (except structural) shall show room identifiers (Figure 3-5). The first part of a room identifier shall match the floor number. Typically, room numbering starts at the most prominent means of access (e.g., main entrance, elevator, or stair) to the floor and proceeds sequentially. For instance, if the building is a single-story structure, then the first room to the right of the main entrance would be 101. If the main entrance opens into a lobby or vestibule, then the lobby would be numbered 100, and numbering would continue sequentially with the first room to the right (Figure 3-6).\n\nNote: Room numbers on construction documents are typically for construction references and do not necessarily reflect the final room numbers. See the Signage schedule for final room number/names. It is recommended that the architect consult the building owner before beginning room numbering."
+    },
+    {
+     "chunk_id": "a1301a16afaf5d1a37a6430b6e9d54d1",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 45,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "3.3.6 Numbering of Stairs",
+     "score": 0.42797768115997314,
+     "rank_before_rerank": 4,
+     "found_by": "According to the USACE AEC Graphics Standard, how should the ground floor and the floor directly below it be designated?",
+     "content": "The most prominent stair with the largest egress capacity shall be identified with 3/32 in. (2.4 mm) high text as STAIR 1. On the first floor, number the stairs sequentially, moving clockwise from the first stair. The stair number remains the same for its entire height. Stairs above or below the first floor that do not connect with the first floor are numbered following those that do. If several prominent stairs with large egress capacity exist, the stairs may be numbered in order of their importance to the main egress point in the building. Additional stairs may be numbered as described."
+    }
+   ],
+   "seconds": 8.7
+  },
+  {
+   "id": "gen_141fccc2_9bc070c5",
+   "kind": "table (generated)",
+   "question": "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+   "expected_pages": [
+    61
+   ],
+   "reference_answer": "According to Table 5-1 of the USACE AEC Graphics Standard, the True Type font style specified for the Symbol font type is Arial (Symbols).",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 8,
+    "found_pages": [
+     61
+    ]
+   },
+   "router": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text"
+    ],
+    "modality_ok": true,
+    "doc_key": "usace",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "table_lookup",
+    "modalities": [
+     "text"
+    ],
+    "k_text": 4,
+    "k_visual": 0,
+    "doc_id": "141fccc275900a3d",
+    "doc_key": "usace",
+    "queries": [
+     "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+     "Table 5-1 Symbol font type True Type font style",
+     "USACE AEC Graphics Standard Table 5-1 font specifications"
+    ],
+    "rerank": true,
+    "reason": "The question asks for a specific value from a table in the USACE document, which is best handled by a text table lookup.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "Table 5-1 Symbol font type True Type font style",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "USACE AEC Graphics Standard Table 5-1 font specifications",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "9bc070c5af07be8cb09b06022e4fc3b7",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 61,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "5.1.1 Font",
+     "score": 0.8937060236930847,
+     "rank_before_rerank": 1,
+     "found_by": "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+     "content": "<table><caption><div class=\"caption\">Table 5-1. Comparison of font types.</div></caption><tbody><tr><th>Font Type</th><th>True Type</th></tr><tr><td>Regular</td><td>Arial ABCDEFGHIJKLMNOPQRST UVWXYZ</td></tr><tr><td>Italic</td><td>Arial (Italic) ABCDEFGHIJKLMNOPQRST UVWXYZ</td></tr><tr><td>Filled</td><td>Arial (Bold) ABCDEFGHIJKLMNOPQRST UVWXYZ</td></tr><tr><td>Symbol</td><td>Arial (Symbols) ABX\u2206E\u03a6\u0393HI9K\u039bMNOII\u0398P\u03a3T Y\u00e7\u03a9E\u03a8Z \u03b1\u03b2\u03c7\u03b4\u03b5\u03c6\u03b3\u03b7\u03b9\u03c6\u03ba\u03bb\u03bc\u03bd\u03c0\u03b8\u03c1\u03c3\u03c4 \u03c5w\u03c9\u03be\u03c8\u03b6</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "c67593ff904551e8d9d32dec56128c51",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 61,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.1.1 Font",
+     "score": 0.6833992004394531,
+     "rank_before_rerank": 2,
+     "found_by": "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+     "content": "Contrasting text fonts are used within a drawing to delineate types of information. In most A/E/C drawings, the fonts shown in Table 5-1 and described below should be sufficient.\n\nRegular font: This font is appropriate for most general notes, labels, dimensions, or title blocks.\n\nItalic font: An italic font is used where text needs to be easily distinguished from other text.\n\nFilled font: Filled fonts are used primarily for titles and on cover sheets.\n\nSymbol font: This font shall be used in cases where Greek symbols are representations for technical information."
+    },
+    {
+     "chunk_id": "d8ec2e8066388fdafdb19a4fe00df998",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 10,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "Figures",
+     "score": 0.4687337279319763,
+     "rank_before_rerank": 7,
+     "found_by": "Table 5-1 Symbol font type True Type font style",
+     "content": "<table><tbody><tr><td>7-1. Revision indicator with revision cloud. .................................................................................</td><td>76</td></tr><tr><td>7-2. Revision (Issue) block. ...........................................................................................................</td><td>77</td></tr><tr><td>7-3. Option 1 for showing more than eight revisions. .................................................................</td><td>78</td></tr><tr><td>7-4. Option 2 for showing more than eight revisions. .................................................................</td><td>79</td></tr><tr><th>Tables</th><td></td></tr><tr><td>2-1. ANSI and ISO sheet size comparison. ....................................................................................</td><td>5</td></tr><tr><td>4-1. Common welding processes. ................................................................................................</td><td>45</td></tr><tr><td>5-1. Comparison of font types. .....................................................................................................</td><td>49</td></tr><tr><td>5-2. Vertical discipline: allowable text heights. ...........................................................................</td><td>50</td></tr><tr><td>5-3. Horizontal discipline: allowable text heights. .......................................................................</td><td>50</td></tr><tr><td>5-4. Inch-pound text heights and line type scales. ......................................................................</td><td>51</td></tr><tr><td>5-5. Metric text heights and line type scales. ..............................................................................</td><td>52</td></tr><tr><td>5-6. Terminator sizing. ..................................................................................................................</td><td>54</td></tr><tr><td>5-7. Dimension element settings. ................................................................................................</td><td>67</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "2ec9377b71509e0b34944539b1b0ac85",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 79,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.5.5 Graphic Settings",
+     "score": 0.4283686578273773,
+     "rank_before_rerank": 3,
+     "found_by": "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+     "content": "Line width settings for dimensions shall follow those shown in Table 5-7 and Figure 5-23.\n\n* Not Applicable for TrueType fonts."
+    },
+    {
+     "chunk_id": "78fa30a91eb787a5b5b16a5e1cbf16cb",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 62,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.1.2 Text Height",
+     "score": 0.39534810185432434,
+     "rank_before_rerank": 6,
+     "found_by": "USACE AEC Graphics Standard Table 5-1 font specifications",
+     "content": "To avoid confusion of the word minimum, Table 5-2 shows the allowable text height variations from paragraph above for all architectural or vertical disciplines (Hazardous Materials, Structural, Architectural, Interiors, Fire Protection, Plumbing, Mechanical, Electrical, Telecommunications, Resource, Other Disciplines, and Operations). Table 5-3 shows the allowable text height variations for civil or horizontal disciplines (General, Survey/Mapping, Civil, Geotechnical, and Landscape). Text heights for symbols, line styles, and text within the border shall follow the heights listed in Table 5-3, regardless of the discipline.\n\nTable 5-4 lists recommended text heights for common inch-pound scales, as well as line-type scale factors for those scales. Table 5-5 lists recommended text heights for common metric scales."
+    },
+    {
+     "chunk_id": "77f8a72cf56d711c2476d707111d509c",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 48,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.1 Symbol Descriptions",
+     "score": 0.380727618932724,
+     "rank_before_rerank": 5,
+     "found_by": "According to the USACE AEC Graphics Standard Table 5-1, what True Type font style is specified for the 'Symbol' font type?",
+     "content": "The symbol description shall not contain specific information that would normally be contained in equipment schedules or on the plans.\n\nWhere equipment or devices within a room are all identical, one symbol shall be identified with the full type identifier, and other information and a callout shall be referenced to this symbol with the following words: TYPICAL FOR THIS ROOM. TYPICAL (abbreviated \"TYP\"), when used by itself, applies to everywhere a symbol is used in a drawing set unless otherwise noted."
+    },
+    {
+     "chunk_id": "7c4c5d15554ea29a058faad20aa2d392",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 14,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "1.2 United States National Computer-Aided Design (CAD) Standard",
+     "score": 0.36980682611465454,
+     "rank_before_rerank": 8,
+     "found_by": "USACE AEC Graphics Standard Table 5-1 font specifications",
+     "content": "In 1995, the combined resources of the Center, the American Institute of Architects (AIA), the Construction Specifications Institute (CSI), the United States Coast Guard, the Sheet Metal and Air Conditioning Contractors National Association (SMACNA), the General Services Administration (GSA), and the National Institute of Building Sciences (NIBS) Facility Information Council began an effort to develop a single CAD standard for the United States. Working together, these organizations agreed to develop an integrated set of documents that collectively would represent the United States National CAD Standard (NCS).\n\nThe primary NCS document referenced within the A/E/C Graphics Standard is the following:\n\n\"Uniform Drawing System\" The Construction Specifications Institute 123 North Pitt Street, Suite 450 Alexandria, VA 22314"
+    },
+    {
+     "chunk_id": "096eb705869f95323dc9de05b99264e9",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 63,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "5.1.2 Text Height",
+     "score": 0.3290935158729553,
+     "rank_before_rerank": 4,
+     "found_by": "Table 5-1 Symbol font type True Type font style",
+     "content": "<table><caption><div class=\"caption\">Table 5-4. Inch-pound text heights and line type scales.</div></caption><tbody><tr><th>Scale</th><th>Text Height</th><th>Line Type Scale</th></tr><tr><td>12&quot; = 1&#x27;0&quot; or full size</td><td>3/32&quot;</td><td>1</td></tr><tr><td>6&quot; = 1&#x27;0&quot;</td><td>3/16&quot;</td><td>2</td></tr><tr><td>3&quot; = 1&#x27;0&quot;</td><td>3/8&quot;</td><td>4</td></tr><tr><td>1-1/2&quot; = 1&#x27;0&quot;</td><td>3/4&quot;</td><td>8</td></tr><tr><td>1&quot; = 1&#x27;0&quot;</td><td>1.125&quot;</td><td>12</td></tr><tr><td>3/4&quot; = 1&#x27;0&quot;</td><td>1.5&quot;</td><td>16</td></tr><tr><td>1/2&quot; = 1&#x27;0&quot;</td><td>2.25&quot;</td><td>24</td></tr><tr><td>3/8&quot; = 1&#x27;0&quot;</td><td>3&quot;</td><td>32</td></tr><tr><td>1/4&quot; = 1&#x27;0&quot;</td><td>4.5&quot;</td><td>48</td></tr><tr><td>3/16&quot; = 1&#x27;0&quot;</td><td>6&quot;</td><td>64</td></tr><tr><td>1/8&quot; = 1&#x27;0&quot;</td><td>9&quot;</td><td>96</td></tr><tr><td>3/32&quot; = 1&#x27;0&quot;</td><td>12&quot;</td><td>128</td></tr><tr><td>1/16&quot; = 1&#x27;0&quot;</td><td>18&quot;</td><td>192</td></tr><tr><td>1/32&quot; = 1&#x27;0&quot;</td><td>36&quot;</td><td>384</td></tr><tr><td>1&quot; = 5&#x27;</td><td>5.625&quot;</td><td>60</td></tr><tr><td>1&quot; = 10&#x27;</td><td>11.25&quot;</td><td>120</td></tr><tr><td>1&quot; = 20&#x27;</td><td>1.875&#x27;</td><td>240</td></tr><tr><td>1&quot; = 30&#x27;</td><td>2.8125&#x27;</td><td>360</td></tr><tr><td>1&quot; = 40&#x27;</td><td>3.75&#x27;</td><td>480</td></tr><tr><td>1&quot; = 50&#x27;</td><td>4.6875&#x27;</td><td>600</td></tr><tr><td>1&quot; = 60&#x27;</td><td>5.625&#x27;</td><td>720</td></tr><tr><td>1&quot; = 100&#x27;</td><td>9.375&#x27;</td><td>1,200</td></tr><tr><td>1&quot; = 200&#x27;</td><td>18.75&#x27;</td><td>2,400</td></tr><tr><td>1&quot; = 400&#x27;</td><td>37.5&#x27;</td><td>4,800</td></tr><tr><td>1&quot; = 500&#x27;</td><td>46.875&#x27;</td><td>6,000</td></tr><tr><td>1&quot; = 1,000&#x27;</td><td>93.75&#x27;</td><td>12,000</td></tr><tr><td>1&quot; = 2,000&#x27;</td><td>187.5&#x27;</td><td>24,000</td></tr></tbody></table>"
+    }
+   ],
+   "seconds": 4.2
+  },
+  {
+   "id": "gen_141fccc2_a31b3927",
+   "kind": "picture (generated)",
+   "question": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+   "expected_pages": [
+    52
+   ],
+   "reference_answer": "In the drawing block title method for back-referencing, the text above the horizontal line is formatted as 'X#' to indicate the drawing block title bubble ID where the original callout ID is located. Below the line, it is formatted as 'X-###' to indicate the first sheet where the original callout ID is located.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 8,
+    "found_pages": [
+     52
+    ]
+   },
+   "router": {
+    "intent": "fact",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "usace",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 2,
+    "rank_after_rerank": 1,
+    "rerank_delta": 1,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "fact",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 4,
+    "k_visual": 2,
+    "doc_id": "141fccc275900a3d",
+    "doc_key": "usace",
+    "queries": [
+     "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "callout identification back-references formatting title block method",
+     "drawing block title method callout ID back-references"
+    ],
+    "rerank": true,
+    "reason": "The question asks for specific formatting details of back-references in callout IDs within the USACE AEC Graphics Standard, requiring both textual guidelines and visual reference to the drawing block title method.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "modality": "visual",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "callout identification back-references formatting title block method",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "callout identification back-references formatting title block method",
+     "modality": "visual",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "drawing block title method callout ID back-references",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 4
+    },
+    {
+     "query": "drawing block title method callout ID back-references",
+     "modality": "visual",
+     "k": 2,
+     "filter": {
+      "doc_id": "141fccc275900a3d"
+     },
+     "returned": 2
+    },
+    {
+     "query": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "modality": "visual",
+     "k": 2,
+     "filter": null,
+     "returned": 2
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "a31b3927c613cbd09104e17e7e2dd414",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 52,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "4.2.3.5 Back-referencing",
+     "score": 0.9142031073570251,
+     "rank_before_rerank": 2,
+     "found_by": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "content": "An engineering drawing figure illustrating the back-referencing method using the drawing block title. It shows a circle labeled 'J9', with 'TITLE 1' and 'SCALE: NTS' to its right. A horizontal line runs through the circle. Above the line to the left of the circle is 'X#', with a pointer line leading to explanatory text: 'BACK REFERENCE TO THE DRAWING BLOCK TITLE BUBBLE ID WHERE THE ORIGINAL CALLOUT ID IS LOCATED'. Below the line to the left of the circle is 'X-###', with a pointer line leading to explanatory text: 'BACK REFERENCE TO THE FIRST SHEET WHERE THE WHERE THE ORIGINAL CALLOUT ID IS LOCATED'. The background contains blue dashed grid lines.\n\nX# X-### J9 TITLE 1 SCALE: NTS BACK REFERENCE TO THE DRAWING BLOCK TITLE BUBBLE ID WHERE THE ORIGINAL CALLOUT ID IS LOCATED BACK REFERENCE TO THE FIRST SHEET WHERE THE WHERE THE ORIGINAL CALLOUT ID IS LOCATED"
+    },
+    {
+     "chunk_id": "faa17e863a00e788c6f6fbd9c7628443",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 51,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.3.5 Back-referencing",
+     "score": 0.7012705206871033,
+     "rank_before_rerank": 1,
+     "found_by": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "content": "Back-referencing occurs when the drawing block title references back to the original sheet and location where a detail/section/elevation is called out. The practice of back-referencing is not addressed by the NCS. While not against the A/E/C Standards, back-referencing requires an inordinate amount of coordination to make sure all information is kept up-to-date and thus is not required.\n\nTo provide a standard means to accomplish back-referencing that does not conflict with the NCS convention (Figure 4-7), a simple method was developed. The method places the back-reference to the left of the drawing block title bubble and has two parts. The upper half shows the grid location of the original drawing block identification. The lower half shows the first sheet number that the indicator symbol shows up on."
+    },
+    {
+     "chunk_id": "93e9ae8f4bc721e9657eda135d5040ee",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 48,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.3.1 Drawing Block Title Identification and Placement",
+     "score": 0.4354843497276306,
+     "rank_before_rerank": 4,
+     "found_by": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "content": "The Drawing block title is composed of multiple pieces. The identification is a bubble with a combination row letter then column number identification (Figure 4-3). The alphabetic/numeric identification is based on where the drawing block is placed on the sheet grid in the drawing area (see Section 2.1.5). For instance, if the lower left corner of a drawing block is located at the intersection of sheet grid row B and sheet grid column 3, then the identification becomes B3. That identification is also used in the top-half of the detail/section/elevation indicator symbols.\n\nThe decision on where to place the drawing block title within the drawing area of the sheet shall be based on priority and convenience:"
+    },
+    {
+     "chunk_id": "801c7157aa761f6c7a90f7d25a2cf04b",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 50,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.3.3 Scales",
+     "score": 0.3964166045188904,
+     "rank_before_rerank": 6,
+     "found_by": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "content": "Drawing block titles shall have the text scale placed below the left side of the drawing block title line. To ensure that reduced or enlarged prints are plotted to scale, at least one graphic scale shall be placed in the drawing for each different scale used on the sheet. The graphic scale is placed in the lower right corner of the drawing block below the drawing block title line of the respectively scaled item (see Figure 4-3).\n\nWhen there is an exaggeration in scales associated with a view (e.g., profiles and cross sections), then all scales shall be provided below the drawing block title line (Figure 4-4). For instance, in Figure 4-4's first example, no graphic scale is required when a profile or cross section has a scaled grid, otherwise a graphic scale shall be placed similarly to the requirements stated above."
+    },
+    {
+     "chunk_id": "30646427bd9ce977804c9b0ea1a5e5fd",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 49,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "4.2.3.1 Drawing Block Title Identification and Placement",
+     "score": 0.3866182267665863,
+     "rank_before_rerank": 9,
+     "found_by": "drawing block title method callout ID back-references",
+     "content": "This image illustrates a standard architectural or engineering drawing block title identification symbol showing a detailed breakdown of text heights, spacing guidelines, graphic scale, and structural layout requirements for plan, detail, section, and elevation titles."
+    },
+    {
+     "chunk_id": "4534c3a613b74d472018a8a8ea39ccc6",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 22,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.6 Title Block Area",
+     "score": 0.35439756512641907,
+     "rank_before_rerank": 3,
+     "found_by": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "content": "The A/E/C Graphics Standard requires the use of a vertical title block placed in the right-hand margin of the border sheet as shown in Figure 2-6. Use of a vertical title block allows for the most usable drawing area on a sheet. The vertical title block also ensures the most prevalent and pertinent information remains at the bottom right of the sheet. The title block area shall include the following:\n\nDesigner Identification block\n\nRevision (Issue) block\n\nManagement block\n\nProject Identification/Sheet Title block\n\nSheet Identification block\n\nNote: The blocks contained in the Title Block Area shall not be resized or modified."
+    },
+    {
+     "chunk_id": "a052e467187ca4def2c2e9c4761d0e7b",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 8,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "Figures",
+     "score": 0.3250316083431244,
+     "rank_before_rerank": 7,
+     "found_by": "callout identification back-references formatting title block method",
+     "content": "<table><tr><td>2-1. Three main areas of the border sheet. ...................................................................................</td><td>6</td></tr><tr><td>2-2. Production data area. ..............................................................................................................</td><td>7</td></tr><tr><td>2-3. Module and drawing block. .....................................................................................................</td><td>8</td></tr><tr><td>2-4. Examples of correctly and incorrectly sized drawing blocks. ................................................</td><td>9</td></tr><tr><td>2-5. Incorrect and correct drawing block adjacencies. .................................................................</td><td>9</td></tr><tr><td>2-6. Vertical title block. .................................................................................................................</td><td>11</td></tr><tr><td>2-7. Designer identification block with example Owner Communication Marks. ......................</td><td>12</td></tr><tr><td>2-8. Management block. ...............................................................................................................</td><td>12</td></tr><tr><td>2-9. Project Identification / Sheet Title block. .............................................................................</td><td>14</td></tr><tr><td>2-10. Sheet Identification block. ..................................................................................................</td><td>15</td></tr><tr><td>2-11. Status field. ..........................................................................................................................</td><td>16</td></tr><tr><td>2-12. Cover sheet. .........................................................................................................................</td><td>17</td></tr><tr><td>2-13. Owner/Designer information. .............................................................................................</td><td>18</td></tr><tr><td>2-14. Link between Project/Contract information on Cover Sheet and Border Sheet.</td><td>............. 18</td></tr><tr><td>2-15. Project rendering / small location map area (example rendering shown). ......................</td><td>19</td></tr><tr><td>2-16. Project/contract information (Part 2) area. .......................................................................</td><td>19</td></tr><tr><td>2-17. Signature block area (example signature block shown). ..................................................</td><td>20</td></tr><tr><td>2-18. Small project index / A-E stamps area (example index shown). .......................................</td><td>21</td></tr><tr><td>2-19. Process flowchart for CUI determination. ..........................................................................</td><td>22</td></tr></table>"
+    },
+    {
+     "chunk_id": "550b6b646094093b1a27822cfd88c168",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 23,
+     "chunk_type": "picture",
+     "modality": "visual",
+     "heading_path_str": "2.1.6 Title Block Area",
+     "score": 0.31570887565612793,
+     "rank_before_rerank": 5,
+     "found_by": "In the USACE AEC Graphics Standard, how are back-references above and below the horizontal line formatted in the drawing block title method for callout IDs?",
+     "content": "An engineering drawing of a vertical title block layout, showing the different sections labeled as DESIGNER IDENTIFICATION BLOCK, REVISION (ISSUE) BLOCK, MANAGEMENT BLOCK, PROJECT IDENTIFICATION/SHEET TITLE BLOCK, and SHEET IDENTIFICATION BLOCK.\n\nDESIGNER IDENTIFICATION BLOCK REVISION (ISSUE) BLOCK MANAGEMENT BLOCK PROJECT IDENTIFICATION/SHEET TITLE BLOCK SHEET IDENTIFICATION BLOCK BLDG ID 000 SHEET ID %STATUS%"
+    }
+   ],
+   "seconds": 5.9
+  },
+  {
+   "id": "gen_2ef9490c_c262db1a",
+   "kind": "text (generated)",
+   "question": "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+   "expected_pages": [
+    10
+   ],
+   "reference_answer": "NASA KSC GP-435 establishes the essential requirements and reference documents for preparing and revising digital product definition data sets prepared for or by NASA at KSC. This volume is applicable exclusively to KSC in-house programs and projects, and does not apply to illustrations, artwork, or figures in technical publications.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 7,
+    "found_pages": [
+     10
+    ]
+   },
+   "router": {
+    "intent": "fact",
+    "modalities": [
+     "text"
+    ],
+    "modality_ok": true,
+    "doc_key": "gp435",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "fact",
+    "modalities": [
+     "text"
+    ],
+    "k_text": 4,
+    "k_visual": 0,
+    "doc_id": "2ef9490c603dde9e",
+    "doc_key": "gp435",
+    "queries": [
+     "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+     "digital product definition data sets purpose and applicability",
+     "scope of digital data sets in GP-435"
+    ],
+    "rerank": true,
+    "reason": "The question asks for the purpose and applicability of a specific NASA document regarding digital product definition data sets.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "digital product definition data sets purpose and applicability",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "scope of digital data sets in GP-435",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "c262db1ad7f79b0d5cb273405d6d9db0",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 10,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "1.1 Scope",
+     "score": 0.8105654716491699,
+     "rank_before_rerank": 1,
+     "found_by": "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+     "content": "This manual establishes the essential requirements and reference documents for the preparation and revision of digital product definition data sets prepared for or by NASA at KSC. This volume is only applicable to KSC in-house programs/projects. These requirements do not apply to the preparation of illustrations, artwork, or figures in technical publications. Certain design material has been included as guidelines and aids for the design work as KSC."
+    },
+    {
+     "chunk_id": "814a97ee44747a53e7a280f9e98dfefe",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 9,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "1. INTRODUCTION",
+     "score": 0.8084813356399536,
+     "rank_before_rerank": 3,
+     "found_by": "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+     "content": "KSC-GP-435, Engineering Drawing Practices, Volume I of II, Aerospace and Ground Support Equipment, establishes the conventions to be adhered to by engineering and drafting personnel in the preparation, revision, and completion of engineering digital product definition data sets. This manual sets forth the minimum requirements acceptable at Kennedy Space Center (KSC) for the preparation of model-only, model and dependent drawing, and drawing-only digital product definition data sets based on the engineering drawing and model requirements in the ASME Y14 series.\n\nThe engineering drawings prepared by KSC design personnel or contractors in the KSC drawing format using KSC issued drawing numbers shall be known as government design activity drawings."
+    },
+    {
+     "chunk_id": "6ad593e3ca51038c3f2a02d8ac2b660d",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 9,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "1. INTRODUCTION",
+     "score": 0.6250776052474976,
+     "rank_before_rerank": 2,
+     "found_by": "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+     "content": "Although generally in accordance with industry practices and procedures, this manual does contain specific differences and exceptions. This manual, while not intended as a manual of instruction in the basic principles of drafting, does set forth the minimum requirements acceptable at KSC. One of those requirements is that persons engaged in the preparation of digital product definition data sets shall have a thorough understanding of the fundamentals of modeling, drafting and geometrical dimensioning and tolerancing in order to produce interpretable product definition data sets."
+    },
+    {
+     "chunk_id": "2161a8efaa4dd197b08f26f095f1b716",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 34,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "5.5 System Administrator Initiated Changes to Digital Data",
+     "score": 0.4793702960014343,
+     "rank_before_rerank": 4,
+     "found_by": "What is the purpose and applicability of NASA KSC GP-435 regarding digital product definition data sets?",
+     "content": "Digitally prepared product definition data maintained in a product data management system may be changed without advancing the revision level to facilitate manufacturing and logistics systems when initiated by a system administrator per the following requirements:\n\nSystem administrator initiated changes address a common change applied to a large volume of product definition data sets.\n\nSystem administrator initiated changes shall not affect existing released end item configurations and requirements that when applied would affect form, fit, or function and thereby would require item re-identification in accordance with ASME Y14.100.\n\nSystem administrator initiated changes do not apply to individual drawing corrections or other general drawing changes."
+    },
+    {
+     "chunk_id": "021798612734762b59614616434008d4",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 29,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "3.3 Data Sensitivity Notation",
+     "score": 0.43120479583740234,
+     "rank_before_rerank": 6,
+     "found_by": "scope of digital data sets in GP-435",
+     "content": "Sensitive but Unclassified (SBU) or Controlled Unclassified Information (CUI) information in any form shall be marked on all digital product data warranting such control. See Figures 1 and 2.\n\nLimited, restricted, copyrighted, or otherwise non KSC (CAGE Code 22264) etc. Intellectual Property Rights shall also be noted if the drawing or data contains such information in accordance with its respective owner(s) and agreements.\n\nDigital product Data Sensitivity Notation shall be updated to newest Data Sensitivity Notation at time of revision."
+    },
+    {
+     "chunk_id": "369a942e3c2c2310afecbf54cddc8caf",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 22,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.6 Associated Lists and Drawing Data",
+     "score": 0.40479975938796997,
+     "rank_before_rerank": 7,
+     "found_by": "digital product definition data sets purpose and applicability",
+     "content": "Separate Parts List and Notes List are preferred.\n\nPart Identifying Numbers that serve as a numeric representation of textual descriptions or as only internal PDM identifier shall be supplemented with appropriate notes to ensure clear requirements for procurement.\n\nPDM systems that manage product definition data may be used to provide access to product definition data in lieu of creating separate associated lists.\n\nAssociated lists shall be prepared in accordance with this Standard and made available when users of the product definition data do not use the PDM system.\n\nPreprinted formats need not be utilized when the automated operation can provide product definition data in similar format.\n\nThe arrangement of the notes shall not be interpreted as an order of precedence or sequence in manufacturing, assembly, etc., unless so specified."
+    },
+    {
+     "chunk_id": "b8a0b441b33371c3924ce844fe17376a",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 22,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.6 Associated Lists and Drawing Data",
+     "score": 0.3650222420692444,
+     "rank_before_rerank": 5,
+     "found_by": "digital product definition data sets purpose and applicability",
+     "content": "Specific drawing notes may be referenced by placing a note number within a flag located on the field of the drawing where the specific note applies.\n\nDesign activity PDM systems that manage product definition data may be used to provide access to product definition data in lieu of creating separate associated lists.\n\nAssociated lists not defined by the design activity PDM system shall be prepared in accordance with this ASME Y14.34.\n\nAssociated lists shall be made available when users of the product definition data do not use the PDM system.\n\nPreprinted formats need not be utilized when the automated operation can provide product definition data in similar format.\n\nNotes should not duplicate information specified elsewhere.\n\nDrawing notes must be clear and specific in wording to avoid misinterpretation.\n\nCommon shop trade terms and words should be used to the extent practicable."
+    }
+   ],
+   "seconds": 4.2
+  },
+  {
+   "id": "gen_2ef9490c_37431669",
+   "kind": "table (generated)",
+   "question": "According to KSC-GP-435, what is the specific title of the non-governmental standard ASME Y14.35-2014?",
+   "expected_pages": [
+    11
+   ],
+   "reference_answer": "The non-governmental standard ASME Y14.35-2014 is titled Revision of Engineering Drawings and Associated Drawings.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 5,
+    "found_pages": [
+     11
+    ]
+   },
+   "router": {
+    "intent": "fact",
+    "modalities": [
+     "text"
+    ],
+    "modality_ok": true,
+    "doc_key": "gp435",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "fact",
+    "modalities": [
+     "text"
+    ],
+    "k_text": 3,
+    "k_visual": 0,
+    "doc_id": "2ef9490c603dde9e",
+    "doc_key": "gp435",
+    "queries": [
+     "According to KSC-GP-435, what is the specific title of the non-governmental standard ASME Y14.35-2014?",
+     "ASME Y14.35-2014 document title non-governmental standard",
+     "referenced standards ASME Y14.35-2014 title"
+    ],
+    "rerank": true,
+    "reason": "The user is asking for the specific title of a referenced non-governmental standard within a particular document, which requires a text search.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "According to KSC-GP-435, what is the specific title of the non-governmental standard ASME Y14.35-2014?",
+     "modality": "text",
+     "k": 3,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 3
+    },
+    {
+     "query": "ASME Y14.35-2014 document title non-governmental standard",
+     "modality": "text",
+     "k": 3,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 3
+    },
+    {
+     "query": "referenced standards ASME Y14.35-2014 title",
+     "modality": "text",
+     "k": 3,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 3
+    },
+    {
+     "query": "According to KSC-GP-435, what is the specific title of the non-governmental standard ASME Y14.35-2014?",
+     "modality": "text",
+     "k": 3,
+     "filter": null,
+     "returned": 3
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "37431669b28371d27d455c3155b688a3",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 11,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "1.2.2 Non-Governmental",
+     "score": 0.8062403798103333,
+     "rank_before_rerank": 1,
+     "found_by": "According to KSC-GP-435, what is the specific title of the non-governmental standard ASME Y14.35-2014?",
+     "content": "<table><tbody><tr><td>ASME B46.1-2009</td><td>Surface Texture (Surface Roughness, Waviness, and Lay)</td></tr><tr><td>ASME Y14.1-2012</td><td>Decimal Inch Drawing Sheet Size and Format</td></tr><tr><td>ASME Y14.1M-2012</td><td>Metric Drawing Sheet Size and Format</td></tr><tr><td>ASME Y14.2-2014</td><td>Line Conventions and Lettering</td></tr><tr><td>ASME Y14.3-2012</td><td>Orthographic and Pictorial Views</td></tr><tr><td>ASME Y14.5-2018</td><td>Dimensioning and Tolerancing</td></tr><tr><td>ASME Y14.6-2001</td><td>Screw Thread Representation</td></tr><tr><td>ASME Y14.8-2009</td><td>Castings, Forgings, and Molded Parts</td></tr><tr><td>ASME Y14.24-2012</td><td>Types and Applications of Engineering Drawings</td></tr><tr><td>ASME Y14.31-2014</td><td>Undimensioned Drawings Engineering Drawing and Related Documentation Practices</td></tr><tr><td>ASME Y14.34-2013</td><td>Associated Lists</td></tr><tr><td>ASME Y14.35-2014</td><td>Revision of Engineering Drawings and Associated Drawings</td></tr><tr><td>ASME Y14.38-2007</td><td>Abbreviations and Acronyms for Use on Drawings and Related Documents</td></tr><tr><td>ASME Y14.41-2019</td><td>Digital Product Definition Data Practices</td></tr><tr><td>ASME Y14.42-2008</td><td>Digital Approval Systems</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "1e134f7aabe6fc974938f42ef7698390",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 31,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4. DIGITAL PRODUCT DEFINITION DATA",
+     "score": 0.613474428653717,
+     "rank_before_rerank": 2,
+     "found_by": "According to KSC-GP-435, what is the specific title of the non-governmental standard ASME Y14.35-2014?",
+     "content": "When models are used in place of 2D drawings for the purpose of design, analysis, manufacture, test, and/or inspection, ASME Y14.41 and ASME Y14.47, shall be used in close conjunction with ASME Y14.24, ASME Y14.34, ASME Y14.35, and ASME Y14.100 being followed. Additional applications and requirements are defined in the following sections."
+    },
+    {
+     "chunk_id": "814a97ee44747a53e7a280f9e98dfefe",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 9,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "1. INTRODUCTION",
+     "score": 0.5440391898155212,
+     "rank_before_rerank": 3,
+     "found_by": "According to KSC-GP-435, what is the specific title of the non-governmental standard ASME Y14.35-2014?",
+     "content": "KSC-GP-435, Engineering Drawing Practices, Volume I of II, Aerospace and Ground Support Equipment, establishes the conventions to be adhered to by engineering and drafting personnel in the preparation, revision, and completion of engineering digital product definition data sets. This manual sets forth the minimum requirements acceptable at Kennedy Space Center (KSC) for the preparation of model-only, model and dependent drawing, and drawing-only digital product definition data sets based on the engineering drawing and model requirements in the ASME Y14 series.\n\nThe engineering drawings prepared by KSC design personnel or contractors in the KSC drawing format using KSC issued drawing numbers shall be known as government design activity drawings."
+    },
+    {
+     "chunk_id": "d673766d1ac1465a037e714d4dfebb3a",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 16,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1 General",
+     "score": 0.4628906548023224,
+     "rank_before_rerank": 4,
+     "found_by": "ASME Y14.35-2014 document title non-governmental standard",
+     "content": "When a referenced standard is cited in the text with no limitations to a specific subject or paragraph(s) of the standard, the entire standard is invoked. For example, \"Dimensioning and tolerancing shall be in accordance with ASME Y14.5\" is invoking the complete standard because the subject of the standard is dimensioning and tolerancing and no specific subject or paragraph(s) within the standard are invoked.\n\nWhen a referenced standard is cited in the text with limitations to a specific subject or paragraph(s) of the standard, only the paragraph(s) on that subject is invoked. For example, \"Assign part or identifying numbers in accordance with ASME Y14.100\" is invoking only the paragraph(s) on part or identifying numbers because the subject of the standard is engineering drawing practices and part or identifying numbers is a specific subject within the standard."
+    },
+    {
+     "chunk_id": "7391270068874f8889dff6d58a71435d",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 24,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.8 Drawing Titles and Item Nomenclature",
+     "score": 0.4422738552093506,
+     "rank_before_rerank": 5,
+     "found_by": "referenced standards ASME Y14.35-2014 title",
+     "content": "ASME Y14.100 Drawing Titles section establishes procedures for creating titles for engineering drawings and names for items detailed thereon. Some of the general rules are listed below but the entire section in ASME Y14.100 applies. See ASME Y14.100 Non-Mandatory Appendix C Drawing Titles for further references.\n\nThe first part shall be the item name and shall consist of a basic name and modifiers as required. The basic name shall be a noun or noun phrase. This identifying noun or noun phrase shall establish the basic concept of an item. An example would be CABINET and PUMP."
+    }
+   ],
+   "seconds": 6.2
+  },
+  {
+   "id": "gen_2ef9490c_739726bb",
+   "kind": "drawing (generated)",
+   "question": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+   "expected_pages": [
+    40
+   ],
+   "reference_answer": "In NASA standard KSC-GP-435, the view title detail symbol illustrated in Figure A4 contains a line identifier A in the upper half and sheet number 10 in the lower half, with a diameter of .500 and 1/8\" callouts.",
+   "retrieval": {
+    "hit_rank": 1,
+    "hit_at_k": true,
+    "mrr": 1.0,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "n_hits": 8,
+    "found_pages": [
+     40
+    ]
+   },
+   "router": {
+    "intent": "visual",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "modality_ok": true,
+    "doc_key": "gp435",
+    "doc_filter_ok": true,
+    "n_queries": 3,
+    "rank_before_rerank": 1,
+    "rank_after_rerank": 1,
+    "rerank_delta": 0,
+    "plan_source": "router"
+   },
+   "plan": {
+    "intent": "visual",
+    "modalities": [
+     "text",
+     "visual"
+    ],
+    "k_text": 4,
+    "k_visual": 4,
+    "doc_id": "2ef9490c603dde9e",
+    "doc_key": "gp435",
+    "queries": [
+     "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "view title detail symbol line identifier sheet number callout dimensions Figure A4",
+     "detail view title symbol dimensions NASA KSC-GP-435"
+    ],
+    "rerank": true,
+    "reason": "The question asks for specific callout dimensions and line identifiers from a figure illustration in a specific NASA standard document.",
+    "source": "router"
+   },
+   "searches": [
+    {
+     "query": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "modality": "visual",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "view title detail symbol line identifier sheet number callout dimensions Figure A4",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "view title detail symbol line identifier sheet number callout dimensions Figure A4",
+     "modality": "visual",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "detail view title symbol dimensions NASA KSC-GP-435",
+     "modality": "text",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "detail view title symbol dimensions NASA KSC-GP-435",
+     "modality": "visual",
+     "k": 4,
+     "filter": {
+      "doc_id": "2ef9490c603dde9e"
+     },
+     "returned": 4
+    },
+    {
+     "query": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "modality": "text",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    },
+    {
+     "query": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "modality": "visual",
+     "k": 4,
+     "filter": null,
+     "returned": 4
+    }
+   ],
+   "hits": [
+    {
+     "chunk_id": "739726bbcac4cab809973c22bfeb927f",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 40,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.9235848188400269,
+     "rank_before_rerank": 1,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "content": "This drawing illustrates Figure A4, a view title detail symbol containing a line identifier A in the upper half and sheet number 10 in the lower half, referenced with a diameter of .500 and 1/8\" callouts.\n\n{\n \"drawing_number\": \"KSC-GP-435\",\n \"revision\": \"H\",\n \"title\": \"NONMANDATORY SYMBOLS\",\n \"sheet\": \"10\",\n \"dimensions\": [\n  \"\u00d8 .500\",\n  \"1/8\\\"\"\n ],\n \"symbols\": [\n  \"Diameter symbol\",\n  \"Circle with horizontal dividing line containing letter A on top and number 10 on bottom\"\n ]\n}"
+    },
+    {
+     "chunk_id": "cfb72ce2acf94f978c2105ea3f7c31b8",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 54,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.4.4 Detail Indicator Symbol",
+     "score": 0.5542437434196472,
+     "rank_before_rerank": 9,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4? (unfiltered)",
+     "content": "The detail indicator symbol (or callout) is a circle that points to an area of the drawing that is shown as a detail on the details sheet (Figure 4-10). As described previously, the top part of the circle is filled in with the detail identification, and the bottom part is filled in with the sheet number on which the detail occurs. The sheet number shall always be an XX5NN designation where XX is the Discipline Designator, 5 indicates that it is a Details sheet, and NN is the Sheet Sequence Number (01-99).\n\nNote: For enlarged areas, the detail indicator symbol is used in a similar fashion as described above. The difference is that the sheet number shall always be an XX4NN designation where XX is the Discipline Designator, 4 indicates that it is an Enlarged Area sheet, and NN is the Sheet Sequence Number."
+    },
+    {
+     "chunk_id": "8a3b298c955258712672dfbc7153fd95",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 19,
+     "chunk_type": "table",
+     "modality": "text",
+     "heading_path_str": "2.3 Drawing Elements",
+     "score": 0.4782176911830902,
+     "rank_before_rerank": 5,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "content": "<table><thead><tr><th rowspan=\"2\">Item on Drawing</th><th colspan=\"2\">Minimum Letter or Number Height</th></tr><tr><th colspan=\"2\">Drawing Size</th></tr><tr><th></th><th>A and B inch (mm)</th><th>C, D, E, F, and J inch (mm)</th></tr></thead><tbody><tr><td>Drawing number</td><td>.25 (6)</td><td>.25 (6)</td></tr><tr><td>Title</td><td>.18 (5)</td><td>.18 (5)</td></tr><tr><td>Subtitle and view titles</td><td>.09 (2)</td><td>.12 (3)</td></tr><tr><td>List of notes (heading)</td><td>.12 (3)</td><td>.18 (5)</td></tr><tr><td>Field of drawing notes and revisions</td><td>.06 (1.5)</td><td>.12 (3)</td></tr><tr><td>Title block entries</td><td>.09 (2)<br>.12 (3) preferred</td><td>.09 (2)<br>.12 (3) preferred</td></tr><tr><td>Parts list</td><td>.06 (1.5)</td><td>.12 (3)</td></tr><tr><td>Find number</td><td>.06 (1.5)</td><td>.12 (3)</td></tr></tbody></table>"
+    },
+    {
+     "chunk_id": "6b14efb6a633cbcb06d84d36360e89ab",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 53,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "4.2.4.3 Section Indicator Symbol",
+     "score": 0.44741305708885193,
+     "rank_before_rerank": 15,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4? (unfiltered)",
+     "content": "The section indicator symbol (or callout) is a symbol that cuts through an area of the drawing that is shown as a section cut on the sections sheet (Figure 4-9). As mentioned previously, the top part of the circle is filled in with the section identification, and the bottom part is filled in with the sheet number on which the section occurs. The sheet number shall always be an XX3NN designation, where XX is the Discipline Designator, 3 indicates it is a Sections sheet, and NN is the Sheet Sequence Number (01-99)."
+    },
+    {
+     "chunk_id": "cd2909d6d92ffb41684d6a7228ba5d1b",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 40,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.4367438852787018,
+     "rank_before_rerank": 7,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "content": "This drawing depicts Figure A1, the Sheet/Zone Locator Symbol, from KSC-GP-435 Volume I Revision H, Appendix A (Nonmandatory Symbols). It shows an arrow-shaped locator symbol containing the text 1A with associated linear dimensions of .5625, .375, .250, and .125.\n\n{\n \"drawing_number\": \"KSC-GP-435\",\n \"revision\": \"H\",\n \"title\": \"Sheet/Zone Locator Symbol\",\n \"sheet\": \"1/2\",\n \"dimensions\": [\n  \".5625\",\n  \".250\",\n  \".125\",\n  \".375\"\n ],\n \"standards\": [\n  \"KSC-GP-435, Volume I\"\n ],\n \"symbols\": [\n  \"Sheet/Zone Locator Symbol\"\n ]\n}"
+    },
+    {
+     "chunk_id": "1c136e2775ea7a9bd88bbce58d8ed7a8",
+     "doc_id": "2ef9490c603dde9e",
+     "file_name": "nasa_ksc_gp_435_engineering_drawing_practices.pdf",
+     "page_start": 41,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "APPENDIX A. NONMANDATORY SYMBOLS",
+     "score": 0.4227500557899475,
+     "rank_before_rerank": 8,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4?",
+     "content": "The drawing shows a technical drafting symbol, specifically the Alternate Continuation Symbol (Figure A6) containing an ID number, a division number 2, and a sheet number 3, along with dimensional annotations indicating sizes such as 1/2, 1/8, and 1/4.\n\n{\n \"revision\": \"H\",\n \"title\": \"Alternate Continuation Symbol\",\n \"dimensions\": [\n  \"1/2\",\n  \"1/2\",\n  \"1/8\",\n  \"1/4\"\n ],\n \"standards\": [\n  \"KSC-GP-435, Volume I\"\n ]\n}"
+    },
+    {
+     "chunk_id": "30646427bd9ce977804c9b0ea1a5e5fd",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 49,
+     "chunk_type": "drawing",
+     "modality": "visual",
+     "heading_path_str": "4.2.3.1 Drawing Block Title Identification and Placement",
+     "score": 0.41849398612976074,
+     "rank_before_rerank": 16,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4? (unfiltered)",
+     "content": "This image illustrates a standard architectural or engineering drawing block title identification symbol showing a detailed breakdown of text heights, spacing guidelines, graphic scale, and structural layout requirements for plan, detail, section, and elevation titles."
+    },
+    {
+     "chunk_id": "437fe949fda3475d4f747b9b8e4d5d3c",
+     "doc_id": "141fccc275900a3d",
+     "file_name": "usace_aec_graphics_standard_2023.pdf",
+     "page_start": 27,
+     "chunk_type": "text",
+     "modality": "text",
+     "heading_path_str": "2.1.11 Sheet Identification Block",
+     "score": 0.4112069606781006,
+     "rank_before_rerank": 10,
+     "found_by": "According to NASA standard KSC-GP-435, what are the line identifier, sheet number, and callout dimensions for the view title detail symbol illustrated in Figure A4? (unfiltered)",
+     "content": "The Sheet Identification block (Figure 2-10) contains, at a minimum, the \"SHEET ID\" title and the sheet identifier. The sheet identifier is composed of the discipline designator, the sheet type designator, and the sheet sequence number (e.g., A-101). The \"SHEET ID\" title shall be 1/8 in. high. The height of the sheet identifier shall be 9/32 in. high.\n\nNote: An optional BLDG ID field is available for those construction projects where the sheet set contains more than one structure, feature, volume, or option. If this field is used, identification for that particular structure, feature, volume, or option is placed in this field. The height of the BLDG ID field shall be 3/16 in. high. If this field is not used, leave this space blank."
+    }
+   ],
+   "seconds": 6.4
+  }
+ ]
+}

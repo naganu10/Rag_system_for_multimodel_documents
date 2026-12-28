@@ -1,0 +1,157 @@
+[
+  {
+    "id": "q01_paragraph_eo",
+    "kind": "paragraph",
+    "question": "When is an Engineering Order (EO) used instead of revising the drawing, and what happens when an EO is released?",
+    "file_prefix": "nasa_ksc_gp_435",
+    "expected_pages": [
+      32,
+      33
+    ],
+    "expected_modality": "text",
+    "expected_doc": "gp435",
+    "expected_answer_contains": [
+      "Class I",
+      "impractical"
+    ],
+    "reference_answer": "An EO is used for Class I changes to an engineering drawing only when it is impractical to revise the drawing itself. Once released, the EO becomes a permanent part of the drawing; errors on a released EO are corrected with a new EO, and all EOs are accounted for in the revision block at the next revision release."
+  },
+  {
+    "id": "q02_table_spans_letter_height",
+    "kind": "table",
+    "question": "What is the minimum letter height for a drawing number and for the parts list on a D size drawing?",
+    "file_prefix": "nasa_ksc_gp_435",
+    "expected_pages": [
+      19
+    ],
+    "expected_modality": "text",
+    "expected_doc": "gp435",
+    "expected_answer_contains": [
+      ".25",
+      ".12"
+    ],
+    "reference_answer": "On a D size drawing the drawing number must be at least .25 inch (6 mm) high and the parts list at least .12 inch (3 mm) high."
+  },
+  {
+    "id": "q03_table_weight",
+    "kind": "table",
+    "question": "How should a calculated weight of 250 units be entered on the drawing according to Table 2?",
+    "file_prefix": "nasa_ksc_gp_435",
+    "expected_pages": [
+      21
+    ],
+    "expected_modality": "text",
+    "expected_doc": "gp435",
+    "expected_answer_contains": [
+      "XX0"
+    ],
+    "reference_answer": "Table 2 puts weights from 100 to 1000 units in the row whose entry format is XX0: two significant figures followed by a zero. So a calculated weight of 250 is written in the XX0 form, i.e. 250."
+  },
+  {
+    "id": "q04_flowchart_part_number",
+    "kind": "flowchart",
+    "question": "According to the part number change decision tree, does a revision that only corrects minor drafting errors require a new part number?",
+    "file_prefix": "nasa_ksc_gp_435",
+    "expected_pages": [
+      37
+    ],
+    "expected_modality": "visual",
+    "expected_doc": "gp435",
+    "expected_answer_contains": [
+      "Not Required"
+    ],
+    "reference_answer": "No. If the revision is limited to correcting minor drafting or design errors, or to clarification with no effect on form, fit and function, the decision tree ends at 'Part Number Change Not Required'."
+  },
+  {
+    "id": "q05_drawing_zone_symbol",
+    "kind": "drawing",
+    "question": "What does the Sheet/Zone Locator Symbol in Appendix A look like and what information does it carry?",
+    "file_prefix": "nasa_ksc_gp_435",
+    "expected_pages": [
+      40
+    ],
+    "expected_modality": "visual",
+    "expected_doc": "gp435",
+    "expected_answer_contains": [
+      "zone",
+      "sheet"
+    ],
+    "reference_answer": "Figure A1 shows a small symbol divided by a diagonal line, with the zone in one half and the sheet number in the other (the example shows zone C2 and sheet 2), with its dimensions given in inches."
+  },
+  {
+    "id": "q06_table_other_doc_sheet_size",
+    "kind": "table (other document)",
+    "question": "What are the dimensions of an ANSI D sheet according to the USACE graphics standard?",
+    "file_prefix": "usace",
+    "expected_pages": [
+      17
+    ],
+    "expected_modality": "text",
+    "expected_doc": "usace",
+    "expected_answer_contains": [
+      "22",
+      "34"
+    ],
+    "reference_answer": "An ANSI D sheet is 22.0 by 34.0 inches; the ISO equivalent is A1 at 23.4 by 33.1 inches (594 by 841 mm)."
+  },
+  {
+    "id": "q07_flowchart_cui",
+    "kind": "flowchart (other document)",
+    "question": "In the USACE CUI determination flowchart, what happens if the information does not fall within a law, regulation or government-wide policy?",
+    "file_prefix": "usace",
+    "expected_pages": [
+      34
+    ],
+    "expected_modality": "visual",
+    "expected_doc": "usace",
+    "expected_answer_contains": [
+      "cannot be marked"
+    ],
+    "reference_answer": "The process stops: the information cannot be marked as CUI. Only information that first fails the classification test under DoDI 5200.01 and then does fall within a law, regulation or government-wide policy proceeds to category identification in the DoD CUI Registry."
+  },
+  {
+    "id": "q08_drawing_border_sheet",
+    "kind": "drawing (other document)",
+    "question": "What are the three main areas of a USACE border sheet and where is each located?",
+    "file_prefix": "usace",
+    "expected_pages": [
+      18
+    ],
+    "expected_modality": "visual",
+    "expected_doc": "usace",
+    "expected_answer_contains": [
+      "Drawing Area",
+      "Title Block"
+    ],
+    "reference_answer": "The border sheet has three main areas: the Drawing Area on the left, the Production Data Area in the upper right, and the Title Block Area in the lower right."
+  },
+  {
+    "id": "q09_compare_text_height",
+    "kind": "compare (two documents)",
+    "question": "Compare the minimum title letter height in the NASA GP-435 standard with the title text height in the USACE standard.",
+    "file_prefix": "",
+    "expected_pages": [
+      19,
+      62
+    ],
+    "expected_modality": "text",
+    "expected_doc": "any",
+    "expected_answer_contains": [
+      ".18",
+      "0.1875"
+    ],
+    "reference_answer": "NASA GP-435 requires a minimum title height of .18 inch (5 mm) on all sheet sizes. USACE sets the title text height at 0.1875 inch (3/16 inch, 4.7625 mm, 5 mm architectural metric) for both the vertical and horizontal disciplines. The two values are essentially the same, about 5 mm."
+  },
+  {
+    "id": "q10_out_of_scope",
+    "kind": "out of scope",
+    "question": "What is the recommended tire pressure for a 2019 Toyota Corolla?",
+    "file_prefix": "",
+    "expected_pages": [],
+    "expected_modality": "none",
+    "expected_doc": "any",
+    "expected_answer_contains": [],
+    "reference_answer": "The documents do not contain this information; the answer should say so instead of inventing a value.",
+    "expect_refusal": true
+  }
+]

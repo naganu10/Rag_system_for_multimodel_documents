@@ -1,0 +1,9 @@
+.venv/
+data/
+__pycache__/
+.env
+Volumes/
+*.pyc
+*.log
+*.err
+.streamlit/secrets.toml

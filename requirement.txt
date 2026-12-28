@@ -1,0 +1,18 @@
+# parsing
+docling
+pymupdf
+langchain-text-splitters
+# vision / embeddings
+google-genai
+voyageai
+pillow
+# storage
+pyarrow
+qdrant-client
+databricks-sdk
+databricks-sql-connector
+databricks-vectorsearch
+# config
+pydantic-settings
+python-dotenv
+numpy
