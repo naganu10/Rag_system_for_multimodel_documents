@@ -142,8 +142,8 @@ st.sidebar.caption(f"{docs[doc_id]['num_pages']} pages · {len(chunks)} chunks �
 by_type = pd.Series([c["chunk_type"] for c in chunks]).value_counts()
 st.sidebar.dataframe(by_type.rename("chunks"), width=200)
 
-tab_chunks, tab_ask, tab_emb, tab_eval = st.tabs(
-    ["1 · Chunks on the page", "2 · Ask / retrieval", "3 · Embeddings", "4 · Evals"])
+tab_chunks, tab_ask, tab_emb, tab_eval, tab_chat = st.tabs(
+    ["1 · Chunks on the page", "2 · Ask / retrieval", "3 · Embeddings", "4 · Evals", "5 · Chat"])
 
 # ---------------------------------------------------------------- tab 1
 with tab_chunks:
@@ -382,3 +382,61 @@ with tab_eval:
                                             "score": round(h["score"] or 0, 3), "before rerank": h.get("rank_before_rerank"),
                                             "found by": (h.get("found_by") or "")[:40]} for i, h in enumerate(r["hits"], 1)]),
                              hide_index=True, width="stretch")
+
+
+# ---------------------------------------------------------------- tab 5
+with tab_chat:
+    from eng_rag.chat import ChatState, chat_turn
+
+    if "chat_state" not in st.session_state:
+        st.session_state["chat_state"] = ChatState()
+        st.session_state["chat_results"] = {}     # index in history -> full result (hits, figures, trace)
+    cs: ChatState = st.session_state["chat_state"]
+
+    top = st.columns([3, 1, 1])
+    top[0].caption("Multi-turn chat. Follow-ups like *and for USACE?* are resolved from the conversation memory; "
+                   "the assistant asks one clarifying question when the request is ambiguous.")
+    allow_clar = top[1].checkbox("ask clarifying questions", value=True)
+    if top[2].button("Reset chat"):
+        st.session_state["chat_state"] = ChatState(); st.session_state["chat_results"] = {}; st.rerun()
+
+    with st.expander("working memory", expanded=False):
+        st.json(cs.memory_view())
+
+    for i, turn in enumerate(cs.history):
+        with st.chat_message(turn["role"]):
+            if turn.get("kind") == "clarify":
+                st.markdown("❓ " + turn["content"])
+            else:
+                st.markdown(turn["content"])
+            res = st.session_state["chat_results"].get(i)
+            if res:
+                if res.get("cited_figures"):
+                    cols = st.columns(min(len(res["cited_figures"]), 3))
+                    for j, h in enumerate(res["cited_figures"]):
+                        with cols[j % len(cols)]:
+                            pth = h.get("image_path")
+                            if pth and Path(str(pth)).exists():
+                                st.image(str(pth), width='stretch')
+                            else:
+                                img = draw_boxes(h["doc_id"], int(h["page_start"]), [{**h}], {h["chunk_id"]})
+                                if img is not None:
+                                    st.image(img, width='stretch')
+                            st.caption(f"{h['chunk_type']} · {h['file_name'][:30]} p{h['page_start']}")
+                with st.expander(f"searched as: {res.get('standalone_question', '')[:90]}"):
+                    p = (res.get("trace") or {}).get("plan")
+                    if p:
+                        st.caption(f"intent {p['intent']} · indexes {' + '.join(p['modalities'])} · "
+                                   f"document filter {p.get('doc_key') or 'any'} · memory via {res.get('state_source')}")
+                    if res.get("reason"):
+                        st.caption("memory note: " + res["reason"])
+                    for n, h in enumerate(res.get("hits") or [], 1):
+                        st.markdown(f"**[{n}]** {h['modality']} · {h['chunk_type']} · {h['file_name'][:35]} p{h['page_start']} · "
+                                    f"{(h.get('heading_path_str') or '')[:60]}")
+
+    msg = st.chat_input("Ask about the documents…")
+    if msg:
+        with st.spinner("thinking…"):
+            res = chat_turn(cs, msg, store_name, allow_clarification=allow_clar)
+        st.session_state["chat_results"][len(cs.history) - 1] = res
+        st.rerun()

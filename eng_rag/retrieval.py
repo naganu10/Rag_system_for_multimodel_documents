@@ -123,7 +123,9 @@ Rules:
 - If the chunks do not contain the answer, say so plainly and name the closest chunk.
 - Keep numbers, units and identifiers exactly as written in the chunks.
 - Answer in at most 8 sentences, then a line "Sources:" listing the chunk numbers used.
-
+- If earlier conversation is given, use it only to understand what the user means (units they prefer, the
+  document they are working with); every fact in the answer must still come from the context chunks.
+{conversation}
 Question: {question}
 
 Context:
@@ -149,7 +151,7 @@ def cited_hits(answer_text: str, hits: list[dict]) -> list[dict]:
     return out
 
 
-def answer(question: str, hits: list[dict], max_images: int = 3) -> str:
+def answer(question: str, hits: list[dict], max_images: int = 3, conversation: str = "") -> str:
     from google import genai
     from google.genai import types
     from PIL import Image
@@ -157,7 +159,8 @@ def answer(question: str, hits: list[dict], max_images: int = 3) -> str:
     s = get_settings()
     client = genai.Client(api_key=s.gemini_api_key)
     context = "\n".join(_chunk_block(i, h) for i, h in enumerate(hits, 1))
-    parts: list = [ANSWER_PROMPT.format(question=question, context=context)]
+    conv = f"\nEarlier conversation:\n{conversation[-2500:]}\n" if conversation and conversation != "(none)" else ""
+    parts: list = [ANSWER_PROMPT.format(question=question, context=context, conversation=conv)]
     n_img = 0
     for i, h in enumerate(hits, 1):
         p = h.get("image_path")
