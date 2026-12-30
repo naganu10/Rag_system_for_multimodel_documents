@@ -78,6 +78,8 @@ Current working memory (from earlier turns):
 Recent conversation (oldest first):
 {history}
 
+Document the user is currently viewing in the UI (may be none): {viewing}
+
 New user message:
 {message}
 
@@ -91,16 +93,12 @@ Tasks:
    Resolve pronouns and references ("it", "that table", "the other standard", "and for USACE?") from the
    memory and history. If the message answers a clarifying question, merge it into the original question.
    Keep the user's exact numbers, identifiers and wording where possible.
-4. needs_clarification: true ONLY if the question cannot be searched meaningfully as written, for example:
-   - a reference with no antecedent in the history ("what does that symbol mean" with no symbol discussed),
-   - an answer that depends on a parameter the corpus distinguishes and the user did not give AND the history
-     does not resolve it (e.g. sheet size when asking for a border width that differs per sheet size),
-   - two documents in the corpus answer differently and the user asked for "the" value without naming one,
-     and the history does not say which document they are working with.
-   Do NOT ask when the question is specific enough to search, when a reasonable default exists, or when the
-   user explicitly says to answer with whatever is available. Most questions should NOT need clarification.
-   When true, clarifying_question is one short question offering the concrete options when you know them.
-   When false, clarifying_question is "".
+4. needs_clarification: true ONLY when the message cannot be searched at all because it refers to something
+   that neither the message, the memory nor the history identifies (e.g. "what does that symbol mean" as the
+   first message, "the other value" with nothing to compare). Whether several documents could answer is NOT a
+   reason: the system searches first and checks the results for that. If the user is currently viewing a
+   document, "the drawing" / "this table" refer to it. Most messages should NOT need clarification.
+   When true, clarifying_question is one short question. When false, it is "".
 5. unresolved_variables: names of the missing parameters that drove needs_clarification (empty when false).
 6. reason: one sentence on why you did or did not ask.
 """
@@ -112,7 +110,7 @@ def _history_text(turns: list[dict]) -> str:
     return "\n".join(f"{t['role']}: {(t.get('content') or '')[:600]}" for t in turns)
 
 
-def update_state(state: ChatState, message: str) -> dict:
+def update_state(state: ChatState, message: str, viewing: str = "") -> dict:
     """One Gemini call: updated memory + standalone question + clarification decision. Falls back safely."""
     from google import genai
     from google.genai import types
@@ -128,7 +126,8 @@ def update_state(state: ChatState, message: str) -> dict:
         resp = client.models.generate_content(
             model=s.gemini_model,
             contents=STATE_PROMPT.format(docs=docs_txt, memory=json.dumps(state.memory_view(), indent=1),
-                                         history=_history_text(state.recent()), message=message),
+                                         history=_history_text(state.recent()), message=message,
+                                         viewing=viewing or "none"),
             config=types.GenerateContentConfig(response_mime_type="application/json",
                                                response_schema=STATE_SCHEMA, temperature=0.0),
         )
@@ -142,14 +141,30 @@ def update_state(state: ChatState, message: str) -> dict:
         return fallback
 
 
+def results_ambiguous(hits: list[dict], doc_named: bool, top_n: int = 5, min_docs: int = 2,
+                      score_gap: float = 0.15) -> list[str]:
+    """After searching: the hits are ambiguous when the user named no document and the top results are
+    spread over several documents whose rerank scores are close. Returns the competing file names (empty = fine)."""
+    if doc_named or len(hits) < 2:
+        return []
+    top = hits[:top_n]
+    best = top[0].get("score") or 0.0
+    close = [h for h in top if (h.get("score") or 0.0) >= best - score_gap]
+    files = []
+    for h in close:
+        if h["file_name"] not in files:
+            files.append(h["file_name"])
+    return files if len(files) >= min_docs else []
+
+
 def chat_turn(state: ChatState, message: str, store_name: str = "databricks", final_k: int = 8,
-              allow_clarification: bool = True) -> dict:
+              allow_clarification: bool = True, viewing: str = "") -> dict:
     """Process one user message. Mutates `state` and returns a dict with
     type = "clarify" | "answer" | "no_results", plus the fields the UI shows."""
     message = message.strip()
     state.history.append({"role": "user", "content": message})
 
-    upd = update_state(state, message)
+    upd = update_state(state, message, viewing=viewing)
     new_goal = (upd["active_goal"] or "").strip()
     if new_goal and new_goal != state.active_goal:
         state.clarifications_asked = 0          # new goal, clarification budget resets
@@ -172,6 +187,19 @@ def chat_turn(state: ChatState, message: str, store_name: str = "databricks", fi
         state.history.append({"role": "assistant", "content": text, "kind": "no_results"})
         return {"type": "no_results", "answer": text, "standalone_question": standalone, "hits": [], "trace": trace,
                 "memory": state.memory_view(), "reason": upd.get("reason", ""), "state_source": upd["source"]}
+
+    # search-first clarification: ask only when the results really are split across documents
+    doc_named = bool(state.confirmed_constraints.get("document")) or (trace.get("plan", {}).get("doc_key") not in (None, "any"))
+    competing = results_ambiguous(hits, doc_named)
+    if allow_clarification and competing and state.clarifications_asked < MAX_CLARIFICATIONS_PER_GOAL:
+        state.clarifications_asked += 1
+        names = "; ".join(f"{i}. {f}" for i, f in enumerate(competing, 1))
+        q = f"I found matching content in several documents. Which one do you mean? {names}"
+        state.unresolved_variables = ["document"]
+        state.history.append({"role": "assistant", "content": q, "kind": "clarify"})
+        return {"type": "clarify", "question": q, "standalone_question": standalone, "hits": hits, "trace": trace,
+                "memory": state.memory_view(), "reason": f"top results split across {len(competing)} documents",
+                "state_source": upd["source"]}
 
     conversation = _history_text(state.recent()[:-1])   # everything before this message
     text = answer(standalone, hits, conversation=conversation)

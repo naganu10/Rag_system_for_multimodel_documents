@@ -437,6 +437,7 @@ with tab_chat:
     msg = st.chat_input("Ask about the documents…")
     if msg:
         with st.spinner("thinking…"):
-            res = chat_turn(cs, msg, store_name, allow_clarification=allow_clar)
+            res = chat_turn(cs, msg, store_name, allow_clarification=allow_clar,
+                            viewing=docs[doc_id]["file_name"] if doc_id in docs else "")
         st.session_state["chat_results"][len(cs.history) - 1] = res
         st.rerun()
