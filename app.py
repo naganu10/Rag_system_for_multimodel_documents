@@ -133,7 +133,11 @@ if not docs:
     st.error("No parsed documents in data/chunks. Run the pipeline first.")
     st.stop()
 st.sidebar.title("Engineering RAG")
-store_name = st.sidebar.selectbox("Search backend", ["qdrant", "databricks"], help="qdrant = local copy; databricks = Vector Search indexes")
+store_name = st.sidebar.selectbox("Search backend", ["databricks", "qdrant"],
+                                  help="databricks = Vector Search indexes with all 104 documents; "
+                                       "qdrant = local copy, only the documents pushed to it (the first 5)")
+if store_name == "qdrant":
+    st.sidebar.warning("qdrant holds only the documents pushed to it locally (5 of 104). Use databricks for the full corpus.")
 
 
 @st.cache_resource(show_spinner=False)
