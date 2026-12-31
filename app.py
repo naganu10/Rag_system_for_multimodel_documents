@@ -196,6 +196,8 @@ with tab_ask:
     want_answer = c4.checkbox("generate answer with Gemini", value=True)
 
     if st.button("Retrieve", type="primary") and question.strip():
+        import time as _time
+        _t0 = _time.perf_counter()
         if use_agent:
             from eng_rag.router import agentic_retrieve
 
@@ -208,14 +210,19 @@ with tab_ask:
             hits = res["merged"]
             st.session_state["trace"] = None
         st.session_state["last"] = (question, hits)
+        _t_search = _time.perf_counter() - _t0
         if want_answer and hits:
             with st.spinner("Gemini answering…"):
                 st.session_state["answer"] = R.answer(question, hits)
         else:
             st.session_state["answer"] = ""
+        st.session_state["ask_timing"] = (round(_t_search, 1), round(_time.perf_counter() - _t0, 1))
 
     if "last" in st.session_state:
         question, hits = st.session_state["last"]
+        if st.session_state.get("ask_timing"):
+            _s, _t = st.session_state["ask_timing"]
+            st.caption(f"⏱ {_t} s total · {_s} s retrieval · {round(_t - _s, 1)} s answer")
         if st.session_state.get("answer"):
             st.markdown("### Answer")
             st.markdown(st.session_state["answer"])
