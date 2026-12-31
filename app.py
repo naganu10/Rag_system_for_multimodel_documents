@@ -437,6 +437,10 @@ with tab_chat:
                                 if img is not None:
                                     st.image(img, width='stretch')
                             st.caption(f"{h['chunk_type']} · {h['file_name'][:30]} p{h['page_start']}")
+                tm = res.get("timing")
+                if tm:
+                    st.caption(f"⏱ {tm['total_s']} s total · {tm['search_s']} s memory + search · "
+                               f"{round(tm['total_s'] - tm['search_s'], 1)} s answer")
                 with st.expander(f"searched as: {res.get('standalone_question', '')[:90]}"):
                     p = (res.get("trace") or {}).get("plan")
                     if p:
@@ -453,11 +457,15 @@ with tab_chat:
         with st.chat_message("user"):
             st.markdown(msg)
         with st.chat_message("assistant"):
+            import time as _time
+            _t0 = _time.perf_counter()
             with st.spinner("searching…"):
                 res = chat_turn(cs, msg, store_name, allow_clarification=allow_clar,
                                 viewing=docs[doc_id]["file_name"] if doc_id in docs else "", stream=True)
+            _t_search = _time.perf_counter() - _t0
             if res["type"] == "answer_stream":
                 text = st.write_stream(res["stream"])          # tokens appear as they arrive
                 res = res["finalize"](text if isinstance(text, str) else "".join(map(str, text)))
+            res["timing"] = {"search_s": round(_t_search, 1), "total_s": round(_time.perf_counter() - _t0, 1)}
         st.session_state["chat_results"][len(cs.history) - 1] = res
         st.rerun()

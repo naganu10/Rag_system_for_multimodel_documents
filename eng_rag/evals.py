@@ -183,6 +183,7 @@ class Judge:
 def evaluate_question(q: dict, store: str, mode: str, use_router: bool, judge: Judge | None, k: int = 5) -> dict:
     t0 = time.time()
     hits, trace = agentic_retrieve(q["question"], store, use_router=use_router)
+    t_retrieve = time.time() - t0
     trace["_relevant_ids"] = {h["chunk_id"] for h in hits if _is_relevant(h, q)}
     row = {"id": q["id"], "kind": q["kind"], "question": q["question"], "expected_pages": q.get("expected_pages", []),
            "reference_answer": q.get("reference_answer", ""),
@@ -191,13 +192,17 @@ def evaluate_question(q: dict, store: str, mode: str, use_router: bool, judge: J
            "hits": [{k2: h.get(k2) for k2 in ("chunk_id", "doc_id", "file_name", "page_start", "chunk_type", "modality",
                                               "heading_path_str", "score", "rank_before_rerank", "found_by", "content")} for h in hits]}
     trace.pop("_relevant_ids", None)
+    row["timing"] = {"retrieve_s": round(t_retrieve, 2), "answer_s": None, "judge_s": None, "total_s": None}
     if mode == "full":
+        t1 = time.time()
         ans = answer(q["question"], hits) if hits else "The retrieved documents contain no relevant information."
+        row["timing"]["answer_s"] = round(time.time() - t1, 2)
         row["answer"] = ans
         row["contains_ok"] = all(s.lower() in ans.lower() for s in q.get("expected_answer_contains", []))
         row["refused"] = any(m in ans.lower() for m in REFUSAL_MARKERS)
         if q.get("expect_refusal"):
             row["refusal_ok"] = row["refused"]
+        t2 = time.time()
         corr = judge.correctness(q["question"], ans, q.get("reference_answer", ""))
         if row["refused"] and not q.get("expect_refusal") and corr.get("score", 0) > 0:
             # hard rule, independent of the judge: declining when the corpus has the answer is a miss
@@ -208,13 +213,23 @@ def evaluate_question(q: dict, store: str, mode: str, use_router: bool, judge: J
             "correctness": corr,
             "context_relevance": judge.context_relevance(q["question"], hits),
         }
+        row["timing"]["judge_s"] = round(time.time() - t2, 2)
     row["seconds"] = round(time.time() - t0, 1)
+    row["timing"]["total_s"] = round(time.time() - t0, 2)
     return row
 
 
 def _mean(vals):
     vals = [v for v in vals if isinstance(v, (int, float)) and not isinstance(v, bool)] + [float(v) for v in vals if isinstance(v, bool)]
     return round(sum(vals) / len(vals), 3) if vals else None
+
+
+def _pct(xs: list[float], p: float):
+    if not xs:
+        return None
+    xs = sorted(xs)
+    i = min(len(xs) - 1, max(0, int(round(p / 100 * (len(xs) - 1)))))
+    return round(xs[i], 2)
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -228,6 +243,9 @@ def summarize(rows: list[dict]) -> dict:
         "router_modality_ok": _mean([r["router"]["modality_ok"] for r in rows]),
         "router_doc_filter_ok": _mean([r["router"]["doc_filter_ok"] for r in rows]),
         "rerank_mean_delta": _mean([r["router"]["rerank_delta"] for r in scored if r["router"]["rerank_delta"] is not None]),
+        "time_mean_s": _mean([r["timing"]["total_s"] for r in rows if r.get("timing", {}).get("total_s") is not None]),
+        "time_p95_s": _pct([r["timing"]["total_s"] for r in rows if r.get("timing", {}).get("total_s") is not None], 95),
+        "time_retrieve_mean_s": _mean([r["timing"]["retrieve_s"] for r in rows if r.get("timing", {}).get("retrieve_s") is not None]),
     }
     if any("judge" in r for r in rows):
         s.update({
@@ -260,7 +278,8 @@ def run_eval(store: str = "qdrant", mode: str = "retrieval", use_router: bool = 
             continue
         rows.append(row)
         r = row["retrieval"]
-        print(f"[{row['id']:32s}] rank={r['hit_rank']} mrr={r['mrr']:.2f} p@5={r['precision_at_k']:.2f} "
+        tm = row.get("timing") or {}
+        print(f"[{row['id']:32s}] {tm.get('total_s', 0):5.1f}s rank={r['hit_rank']} mrr={r['mrr']:.2f} p@5={r['precision_at_k']:.2f} "
               f"intent={row['router']['intent']:12s} mods={'+'.join(row['router']['modalities']):11s} "
               f"doc={row['router']['doc_key']:6s} rerank {row['router']['rank_before_rerank']}->{row['router']['rank_after_rerank']}"
               + (f" | faith={row['judge']['faithfulness']['score']} corr={row['judge']['correctness'].get('score')} "
