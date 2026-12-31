@@ -121,6 +121,9 @@ Each chunk has a type: text, table (HTML), picture (chart/flowchart/description)
 Rules:
 - Cite every fact with the chunk number in square brackets, e.g. [2]. Cite the page too when useful.
 - If the chunks do not contain the answer, say so plainly and name the closest chunk.
+- The chunk header shows which file each chunk comes from. For a comparison, state what each document's chunks
+  say; if only one of the named documents is represented, answer for that one and say which document has no
+  retrieved content, rather than declaring the whole question unanswered.
 - Keep numbers, units and identifiers exactly as written in the chunks.
 - Answer in at most 8 sentences, then a line "Sources:" listing the chunk numbers used.
 - If earlier conversation is given, use it only to understand what the user means (units they prefer, the

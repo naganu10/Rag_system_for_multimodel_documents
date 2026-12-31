@@ -48,6 +48,7 @@ VISION_RETRY_BASE_SECONDS = 2.0   # backoff base on 429 / transient errors (2, 4
 ROUTER_MODEL = ""                 # model for router + chat memory; "" = MODEL from .env. Measured: flash-lite is not faster here (~0.8 s either way)
 ROUTER_MAX_REWRITES = 1           # query rewrites per question (was 2); fewer searches, same hit rate
 SEARCH_WORKERS = 8                # parallel embed + vector-search calls per question
+COMPARE_MIN_PER_DOC = 3           # comparison between named documents: guaranteed final slots per document
 ROUTER_MIN_K_VISUAL = 2           # visual hits always fetched, even when the router picks text only
 PARSE_WORKERS = 1                 # Docling processes in parallel (each ~3-5 GB RAM); 2 is safe on 32 GB
 VISION_MAX_RETRIES = 4

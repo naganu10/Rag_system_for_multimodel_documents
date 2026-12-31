@@ -203,7 +203,7 @@ def chat_turn(state: ChatState, message: str, store_name: str = "databricks", fi
                 "memory": state.memory_view(), "reason": upd.get("reason", ""), "state_source": upd["source"]}
 
     # search-first clarification: ask only when the results really are split across documents
-    doc_named = bool(state.confirmed_constraints.get("document")) or (trace.get("plan", {}).get("doc_key") not in (None, "any"))
+    doc_named = bool(state.confirmed_constraints.get("document")) or bool(trace.get("plan", {}).get("doc_ids"))
     competing = results_ambiguous(hits, doc_named)
     if allow_clarification and competing and state.clarifications_asked < MAX_CLARIFICATIONS_PER_GOAL:
         state.clarifications_asked += 1

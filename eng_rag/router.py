@@ -28,8 +28,10 @@ class RetrievalPlan:
     modalities: list[str] = field(default_factory=lambda: ["text", "visual"])
     k_text: int = 5
     k_visual: int = 3
-    doc_id: str | None = None             # restrict to one document when the question names it
+    doc_id: str | None = None             # first named document (kept for traces/evals)
     doc_key: str = "any"
+    doc_ids: list[str] = field(default_factory=list)   # all named documents (up to 2); each is searched with its own filter
+    doc_keys: list[str] = field(default_factory=list)
     queries: list[str] = field(default_factory=list)   # original + <=2 rewrites
     rerank: bool = True
     reason: str = ""
@@ -51,11 +53,13 @@ ROUTER_SCHEMA = {
         "k_visual": {"type": "integer"},
         "doc_key": {"type": "string",
                     "description": "key of the single document the question is about, or 'any'"},
+        "doc_keys": {"type": "array", "items": {"type": "string"},
+                     "description": "all documents the question explicitly names (0-2 keys); for a comparison between two named documents list both"},
         "rewrites": {"type": "array", "items": {"type": "string"},
                      "description": "0-2 alternative phrasings using the vocabulary engineering standards use"},
         "reason": {"type": "string", "description": "one sentence"},
     },
-    "required": ["intent", "modalities", "k_text", "k_visual", "doc_key", "rewrites", "reason"],
+    "required": ["intent", "modalities", "k_text", "k_visual", "doc_key", "doc_keys", "rewrites", "reason"],
 }
 
 ROUTER_GUIDANCE = """Two search indexes exist:
@@ -76,6 +80,8 @@ Decide:
 - doc_key: ONLY when the question explicitly names a document or its agency. NASA / KSC / GP-435 / Kennedy ->
   the gp435 key; USACE / Army Corps / A/E/C graphics standard -> the usace key. Never infer the document from
   the topic (e.g. "symbol", "title block", "CUI" appear in several documents). Otherwise "any".
+- doc_keys: every document the question explicitly names, matched against the keys above (0-2). A comparison
+  between two named documents lists both so each is searched on its own; doc_key is then the first of them.
 - rewrites: up to {max_rewrites} alternative queries in the words a standard would use (e.g. "letter height" for "font size",
   "sheet size" for "paper size", "revision block" for "change history"). Empty if the question is already precise.
 
@@ -116,8 +122,13 @@ def plan_from_json(question: str, r: dict, cat: dict[str, str] | None = None) ->
         plan.k_visual = config.ROUTER_MIN_K_VISUAL
         if "visual" not in plan.modalities:
             plan.modalities.append("visual")
-    plan.doc_key = r.get("doc_key") or "any"
-    plan.doc_id = cat.get(plan.doc_key)
+    keys = [k for k in (r.get("doc_keys") or []) if k in cat][:2]
+    if not keys and (r.get("doc_key") or "any") in cat:
+        keys = [r["doc_key"]]
+    plan.doc_keys = keys
+    plan.doc_ids = [cat[k] for k in keys]
+    plan.doc_key = keys[0] if keys else "any"
+    plan.doc_id = plan.doc_ids[0] if plan.doc_ids else None
     rewrites = [q.strip() for q in (r.get("rewrites") or []) if q and q.strip().lower() != question.lower()]
     plan.queries = [question] + rewrites[:config.ROUTER_MAX_REWRITES]
     plan.reason = r.get("reason", "")
@@ -191,6 +202,21 @@ def rerank(question: str, hits: list[dict], top_k: int) -> list[dict]:
     return out
 
 
+def _with_doc_quota(ranked: list[dict], doc_ids: list[str], final_k: int, min_per_doc: int) -> list[dict]:
+    """Keep rerank order but reserve `min_per_doc` slots for each named document (if it has candidates)."""
+    chosen, seen = [], set()
+    for d in doc_ids:
+        for h in [h for h in ranked if h.get("doc_id") == d][:min_per_doc]:
+            chosen.append(h); seen.add(h["chunk_id"])
+    for h in ranked:
+        if len(chosen) >= final_k:
+            break
+        if h["chunk_id"] not in seen:
+            chosen.append(h); seen.add(h["chunk_id"])
+    chosen.sort(key=lambda h: -(h.get("rerank_score") or 0.0))
+    return chosen[:max(final_k, len(chosen))] if len(chosen) <= final_k else chosen[:final_k]
+
+
 def warm_up(store_name: str = "databricks") -> float:
     """Build the store client, both index handles and the Voyage client once, so the first question does not pay
     ~8 s of setup. Safe to call from a background thread at app start. Returns seconds spent."""
@@ -218,12 +244,13 @@ def agentic_retrieve(question: str, store_name: str = "qdrant", plan: RetrievalP
         plan = plan_query(question) if use_router else fixed_plan(question)
     store = get_store(store_name)
     vo = _voyage()
-    filters = {"doc_id": plan.doc_id} if plan.doc_id else None
+    doc_ids = plan.doc_ids or ([plan.doc_id] if plan.doc_id else [])
     lists, searched = [], []
-    # Safety net: when a document filter is set, the original question is also searched unfiltered, so a
-    # wrong filter cannot hide the answer (filtered hits still win the fusion because they appear twice).
-    jobs = [(q, filters) for q in plan.queries]
-    if filters:
+    # One filtered search per named document (a comparison names two), plus a safety net: the original
+    # question unfiltered, so a wrong filter cannot hide the answer (filtered hits still win the fusion
+    # because they appear twice).
+    jobs = [(q, {"doc_id": d}) for d in doc_ids for q in plan.queries] or [(q, None) for q in plan.queries]
+    if doc_ids:
         jobs.append((plan.queries[0], None))
     # embed each distinct (query, modality) once, in parallel; then run every search in parallel.
     # Order of `lists`/`searched` is kept deterministic so RRF and traces do not depend on thread timing.
@@ -249,7 +276,13 @@ def agentic_retrieve(question: str, store_name: str = "qdrant", plan: RetrievalP
     fused = rrf(lists)
     for i, h in enumerate(fused, 1):
         h["rank_before_rerank"] = i
-    final = rerank(question, fused, final_k) if plan.rerank else fused[:final_k]
+    if plan.rerank and len(doc_ids) >= 2:
+        # comparison across named documents: rerank everything, then guarantee each named document a few
+        # slots, otherwise the document with cleaner text crowds the other out of the final list entirely
+        ranked = rerank(question, fused, len(fused))
+        final = _with_doc_quota(ranked, doc_ids, final_k, config.COMPARE_MIN_PER_DOC)
+    else:
+        final = rerank(question, fused, final_k) if plan.rerank else fused[:final_k]
     for h in final:
         h["score"] = h.get("rerank_score", h.get("fused_score"))
     trace = {"plan": asdict(plan), "searches": searched, "fused_candidates": len(fused),
