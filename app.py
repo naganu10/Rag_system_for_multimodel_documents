@@ -134,6 +134,20 @@ if not docs:
     st.stop()
 st.sidebar.title("Engineering RAG")
 store_name = st.sidebar.selectbox("Search backend", ["qdrant", "databricks"], help="qdrant = local copy; databricks = Vector Search indexes")
+
+
+@st.cache_resource(show_spinner=False)
+def _warm(name: str) -> bool:
+    """Once per server process: build the search clients in the background so the first question is fast."""
+    import threading
+
+    from eng_rag.router import warm_up
+
+    threading.Thread(target=warm_up, args=(name,), daemon=True).start()
+    return True
+
+
+_warm(store_name)
 _doc_labels = {docs[d]["file_name"]: d for d in docs}
 doc_id = _doc_labels[st.sidebar.selectbox("Document", list(_doc_labels))]
 chunks = _chunks(doc_id)
@@ -436,8 +450,14 @@ with tab_chat:
 
     msg = st.chat_input("Ask about the documents…")
     if msg:
-        with st.spinner("thinking…"):
-            res = chat_turn(cs, msg, store_name, allow_clarification=allow_clar,
-                            viewing=docs[doc_id]["file_name"] if doc_id in docs else "")
+        with st.chat_message("user"):
+            st.markdown(msg)
+        with st.chat_message("assistant"):
+            with st.spinner("searching…"):
+                res = chat_turn(cs, msg, store_name, allow_clarification=allow_clar,
+                                viewing=docs[doc_id]["file_name"] if doc_id in docs else "", stream=True)
+            if res["type"] == "answer_stream":
+                text = st.write_stream(res["stream"])          # tokens appear as they arrive
+                res = res["finalize"](text if isinstance(text, str) else "".join(map(str, text)))
         st.session_state["chat_results"][len(cs.history) - 1] = res
         st.rerun()

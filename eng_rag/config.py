@@ -45,6 +45,9 @@ VISION_SLEEP_SECONDS = 0.0        # pause after each call (0 on a paid tier; 4.0
 VISION_WORKERS = 8                # parallel Gemini calls per document (paid tier 1 allows ~1000 RPM)
 VISION_MAX_RPM = 600              # token bucket shared by the workers; stay under the tier limit
 VISION_RETRY_BASE_SECONDS = 2.0   # backoff base on 429 / transient errors (2, 4, 8, 16 s)
+ROUTER_MODEL = ""                 # model for router + chat memory; "" = MODEL from .env. Measured: flash-lite is not faster here (~0.8 s either way)
+ROUTER_MAX_REWRITES = 1           # query rewrites per question (was 2); fewer searches, same hit rate
+SEARCH_WORKERS = 8                # parallel embed + vector-search calls per question
 ROUTER_MIN_K_VISUAL = 2           # visual hits always fetched, even when the router picks text only
 PARSE_WORKERS = 1                 # Docling processes in parallel (each ~3-5 GB RAM); 2 is safe on 32 GB
 VISION_MAX_RETRIES = 4

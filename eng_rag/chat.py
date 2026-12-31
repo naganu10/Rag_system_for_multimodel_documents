@@ -22,8 +22,9 @@ import sys
 from dataclasses import asdict, dataclass, field
 
 from eng_rag.parse_docling import load_meta
-from eng_rag.retrieval import answer, cited_hits
-from eng_rag.router import agentic_retrieve, docs_catalog
+from eng_rag.retrieval import answer, answer_stream, cited_hits
+from eng_rag import config
+from eng_rag.router import ROUTER_GUIDANCE, ROUTER_SCHEMA, agentic_retrieve, docs_catalog, plan_from_json
 from eng_rag.settings import get_settings
 
 CONSTRAINT_FIELDS = ("document", "section_or_figure", "item", "units", "revision_or_date")
@@ -60,9 +61,10 @@ STATE_SCHEMA = {
         "needs_clarification": {"type": "BOOLEAN"},
         "clarifying_question": {"type": "STRING"},
         "reason": {"type": "STRING"},
+        "plan": ROUTER_SCHEMA,
     },
     "required": ["active_goal", "confirmed_constraints", "unresolved_variables", "standalone_question",
-                 "needs_clarification", "clarifying_question", "reason"],
+                 "needs_clarification", "clarifying_question", "reason", "plan"],
 }
 
 STATE_PROMPT = """You maintain the working memory of a chat assistant that answers questions over a corpus of
@@ -101,6 +103,11 @@ Tasks:
    When true, clarifying_question is one short question. When false, it is "".
 5. unresolved_variables: names of the missing parameters that drove needs_clarification (empty when false).
 6. reason: one sentence on why you did or did not ask.
+7. plan: how to search for the standalone_question (apply the routing rules below to the standalone question,
+   and use confirmed_constraints.document for doc_key when it is set).
+
+Routing rules:
+{guidance}
 """
 
 
@@ -120,14 +127,16 @@ def update_state(state: ChatState, message: str, viewing: str = "") -> dict:
     docs_txt = "\n".join(f"- {k}: {load_meta(v)['file_name']}" for k, v in cat.items())
     fallback = {"active_goal": state.active_goal or message, "confirmed_constraints": state.confirmed_constraints,
                 "unresolved_variables": [], "standalone_question": message, "needs_clarification": False,
-                "clarifying_question": "", "reason": "state update failed; message used as-is", "source": "fallback"}
+                "clarifying_question": "", "reason": "state update failed; message used as-is", "source": "fallback",
+                "plan_obj": None}
     try:
         client = genai.Client(api_key=s.gemini_api_key, http_options=types.HttpOptions(timeout=60_000))
         resp = client.models.generate_content(
-            model=s.gemini_model,
+            model=config.ROUTER_MODEL or s.gemini_model,
             contents=STATE_PROMPT.format(docs=docs_txt, memory=json.dumps(state.memory_view(), indent=1),
                                          history=_history_text(state.recent()), message=message,
-                                         viewing=viewing or "none"),
+                                         viewing=viewing or "none",
+                                         guidance=ROUTER_GUIDANCE.format(docs="(listed above)", max_rewrites=config.ROUTER_MAX_REWRITES)),
             config=types.GenerateContentConfig(response_mime_type="application/json",
                                                response_schema=STATE_SCHEMA, temperature=0.0),
         )
@@ -135,6 +144,11 @@ def update_state(state: ChatState, message: str, viewing: str = "") -> dict:
         r["confirmed_constraints"] = {k: (r.get("confirmed_constraints") or {}).get(k) or None for k in CONSTRAINT_FIELDS}
         r["standalone_question"] = (r.get("standalone_question") or "").strip() or message
         r["source"] = "gemini"
+        try:   # the plan from the same call saves the separate router round-trip
+            r["plan_obj"] = plan_from_json(r["standalone_question"], r.get("plan") or {}, cat)
+            r["plan_obj"].source = "chat-memory"
+        except Exception:
+            r["plan_obj"] = None
         return r
     except Exception as e:
         fallback["reason"] += f" ({type(e).__name__}: {str(e)[:80]})"
@@ -158,7 +172,7 @@ def results_ambiguous(hits: list[dict], doc_named: bool, top_n: int = 5, min_doc
 
 
 def chat_turn(state: ChatState, message: str, store_name: str = "databricks", final_k: int = 8,
-              allow_clarification: bool = True, viewing: str = "") -> dict:
+              allow_clarification: bool = True, viewing: str = "", stream: bool = False) -> dict:
     """Process one user message. Mutates `state` and returns a dict with
     type = "clarify" | "answer" | "no_results", plus the fields the UI shows."""
     message = message.strip()
@@ -181,7 +195,7 @@ def chat_turn(state: ChatState, message: str, store_name: str = "databricks", fi
         return {"type": "clarify", "question": q, "standalone_question": standalone,
                 "memory": state.memory_view(), "reason": upd.get("reason", ""), "state_source": upd["source"]}
 
-    hits, trace = agentic_retrieve(standalone, store_name, final_k=final_k)
+    hits, trace = agentic_retrieve(standalone, store_name, plan=upd.get("plan_obj"), final_k=final_k)
     if not hits:
         text = "I could not find anything in the documents for that question."
         state.history.append({"role": "assistant", "content": text, "kind": "no_results"})
@@ -202,14 +216,21 @@ def chat_turn(state: ChatState, message: str, store_name: str = "databricks", fi
                 "state_source": upd["source"]}
 
     conversation = _history_text(state.recent()[:-1])   # everything before this message
-    text = answer(standalone, hits, conversation=conversation)
-    figs = [h for h in cited_hits(text, hits) if h.get("chunk_type") in ("picture", "drawing")]
-    state.history.append({"role": "assistant", "content": text, "kind": "answer",
-                          "sources": [{"file": h["file_name"], "page": h["page_start"], "type": h["chunk_type"]}
-                                      for h in cited_hits(text, hits)]})
-    return {"type": "answer", "answer": text, "standalone_question": standalone, "hits": hits, "trace": trace,
-            "cited_figures": figs, "memory": state.memory_view(), "reason": upd.get("reason", ""),
-            "state_source": upd["source"]}
+    base = {"standalone_question": standalone, "hits": hits, "trace": trace, "memory": state.memory_view(),
+            "reason": upd.get("reason", ""), "state_source": upd["source"]}
+
+    def finalize(text: str) -> dict:
+        figs = [h for h in cited_hits(text, hits) if h.get("chunk_type") in ("picture", "drawing")]
+        state.history.append({"role": "assistant", "content": text, "kind": "answer",
+                              "sources": [{"file": h["file_name"], "page": h["page_start"], "type": h["chunk_type"]}
+                                          for h in cited_hits(text, hits)]})
+        return {**base, "type": "answer", "answer": text, "cited_figures": figs}
+
+    if stream:
+        # caller consumes `stream` (e.g. st.write_stream) and then calls finalize(full_text)
+        return {**base, "type": "answer_stream", "stream": answer_stream(standalone, hits, conversation=conversation),
+                "finalize": finalize}
+    return finalize(answer(standalone, hits, conversation=conversation))
 
 
 def main(argv=None):

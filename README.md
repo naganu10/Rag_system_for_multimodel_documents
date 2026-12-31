@@ -191,3 +191,26 @@ question answerable only from that chunk, with a reference answer and verbatim `
 Rows carry `expected_chunk_ids`, so retrieval is scored at chunk level. Generated questions tend to name
 the document, which makes routing easier than real user questions: keep the hand-written
 `eval/questions.json` as the harder benchmark and review generated rows in the viewer before trusting them.
+
+## Latency
+
+Measured on one chat turn against Databricks from a laptop (Dec 2026):
+
+| stage | before | after |
+|---|---|---|
+| memory update + router | 4.1 s + 2.2 s (two Gemini calls) | 1.5 s (one call returns memory, standalone question and plan) |
+| Databricks client / index handles | 3.2 s every question | once per process (`warm_up`, started in a background thread when the app starts) |
+| vector searches | 8 sequential, ~8 s | 4–6 in parallel (`SEARCH_WORKERS`), ~3 s; `ROUTER_MAX_REWRITES = 1` |
+| answer | 1.7 s, shown when complete | streamed; first words after ~1.3 s |
+| **turn, end to end** | **~21 s** | **~6–8 s to the full answer** |
+
+`ROUTER_MODEL` can point routing at a lighter Gemini model; measured, `gemini-3.5-flash-lite` was not faster
+than `gemini-2.5-flash` for this short structured output, so it is left empty (uses `MODEL`).
+
+## Chat (tab 5, `python -m eng_rag.chat`)
+
+Multi-turn chat with a small working memory (goal, confirmed constraints, unresolved variables) instead of the
+raw transcript. Each turn: one Gemini call updates the memory, rewrites the message as a standalone question
+and returns the retrieval plan; retrieval runs; a clarifying question is asked only when the results are split
+across several documents and the user named none (search first, then decide). The document selected in the
+sidebar is passed as a hint for "the drawing" / "this table". Cited figures are shown under the answer.

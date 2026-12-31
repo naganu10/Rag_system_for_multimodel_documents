@@ -151,13 +151,9 @@ def cited_hits(answer_text: str, hits: list[dict]) -> list[dict]:
     return out
 
 
-def answer(question: str, hits: list[dict], max_images: int = 3, conversation: str = "") -> str:
-    from google import genai
-    from google.genai import types
+def _answer_parts(question: str, hits: list[dict], max_images: int, conversation: str) -> list:
     from PIL import Image
 
-    s = get_settings()
-    client = genai.Client(api_key=s.gemini_api_key)
     context = "\n".join(_chunk_block(i, h) for i, h in enumerate(hits, 1))
     conv = f"\nEarlier conversation:\n{conversation[-2500:]}\n" if conversation and conversation != "(none)" else ""
     parts: list = [ANSWER_PROMPT.format(question=question, context=context, conversation=conv)]
@@ -168,9 +164,33 @@ def answer(question: str, hits: list[dict], max_images: int = 3, conversation: s
             parts.append(f"Image for chunk [{i}]:")
             parts.append(Image.open(p).convert("RGB"))
             n_img += 1
-    resp = client.models.generate_content(model=s.gemini_model, contents=parts,
+    return parts
+
+
+def answer(question: str, hits: list[dict], max_images: int = 3, conversation: str = "") -> str:
+    from google import genai
+    from google.genai import types
+
+    s = get_settings()
+    client = genai.Client(api_key=s.gemini_api_key)
+    resp = client.models.generate_content(model=s.gemini_model,
+                                          contents=_answer_parts(question, hits, max_images, conversation),
                                           config=types.GenerateContentConfig(temperature=0.1))
     return resp.text or ""
+
+
+def answer_stream(question: str, hits: list[dict], max_images: int = 3, conversation: str = ""):
+    """Same as answer() but yields text pieces as Gemini produces them (for st.write_stream)."""
+    from google import genai
+    from google.genai import types
+
+    s = get_settings()
+    client = genai.Client(api_key=s.gemini_api_key)
+    for ev in client.models.generate_content_stream(model=s.gemini_model,
+                                                    contents=_answer_parts(question, hits, max_images, conversation),
+                                                    config=types.GenerateContentConfig(temperature=0.1)):
+        if ev.text:
+            yield ev.text
 
 
 # ---------------------------------------------------------------- eval CLI
